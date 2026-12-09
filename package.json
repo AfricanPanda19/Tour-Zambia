@@ -1,0 +1,27 @@
+{
+  "name": "tour-zambia",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "scrape": "tsx scripts/scrape.ts"
+  },
+  "dependencies": {
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "*",
+    "@types/react": "*",
+    "cheerio": "*",
+    "postcss": "*",
+    "tailwindcss": "^4",
+    "tsx": "*",
+    "typescript": "*"
+  }
+}
