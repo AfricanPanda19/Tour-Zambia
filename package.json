@@ -16,12 +16,12 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "*",
-    "@types/react": "*",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
     "cheerio": "*",
     "postcss": "*",
     "tailwindcss": "^4",
     "tsx": "*",
-    "typescript": "*"
+    "typescript": "^5.9.3"
   }
 }

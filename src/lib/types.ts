@@ -80,7 +80,7 @@ export interface Accommodation extends Listing {
   kind: "accommodation";
   type: AccommodationType;
   tier: Tier;
-  priceFrom: Price;
+  priceFrom?: Price; // undefined = price on request
   amenities: string[];
 }
 

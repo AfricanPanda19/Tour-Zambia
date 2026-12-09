@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://www.example-lodge.co.zm/",
+    "destinationId": "livingstone",
+    "type": "lodge",
+    "tier": "mid",
+    "_comment": "Replace with real provider pages you're allowed to scrape. destinationId must match src/data/destinations.ts."
+  }
+]
