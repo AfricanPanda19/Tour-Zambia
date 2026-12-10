@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tour Zambia">
-  <rect width="64" height="64" rx="16" fill="#1a7f3c"/>
-  <circle cx="40" cy="24" r="10" fill="#f07c12"/>
-  <path d="M6 40c8-6 14-6 22 0s14 6 22 0 10-5 10-5v29H6z" fill="#fff" opacity=".95"/>
-  <path d="M6 48c8-6 14-6 22 0s14 6 22 0 10-5 10-5" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round"/>
-</svg>

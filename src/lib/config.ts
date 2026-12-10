@@ -8,9 +8,9 @@ export const BRAND = {
   parentSite: "https://www.zambiatourism.com/",
   /** Logo for the page-to-page loading screen: a 600px copy of the official
    *  "Zambia Moves You" artwork (public/brand/zambia-moves-you.png), kept small
-   *  so it loads fast on mobile data. Falls back to the Tour Zambia mark. */
+   *  so it loads fast on mobile data. Falls back to the small header logo. */
   loadingLogo: "/brand/zambia-moves-you-600.png",
-  fallbackLogo: "/brand/tour-zambia-mark.svg",
+  fallbackLogo: "/brand/zambia-moves-you-128.png",
 };
 
 /** USD → ZMW, used ONLY to show approximate Kwacha for USD-priced listings. */
