@@ -6,10 +6,10 @@ export const BRAND = {
   name: "Tour Zambia",
   tagline: "Plan, stay and explore — all of Zambia in one place",
   parentSite: "https://www.zambiatourism.com/",
-  /** Logo used for the page-to-page loading screen. Drop the official
-   *  "Zambia Moves You" artwork at this path (SVG or PNG) — see public/brand/README.md.
-   *  Until then the loader falls back to the Tour Zambia placeholder mark. */
-  loadingLogo: "/brand/zambia-moves-you.png",
+  /** Logo for the page-to-page loading screen: a 600px copy of the official
+   *  "Zambia Moves You" artwork (public/brand/zambia-moves-you.png), kept small
+   *  so it loads fast on mobile data. Falls back to the Tour Zambia mark. */
+  loadingLogo: "/brand/zambia-moves-you-600.png",
   fallbackLogo: "/brand/tour-zambia-mark.svg",
 };
 

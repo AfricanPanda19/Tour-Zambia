@@ -34,7 +34,7 @@ export default function PageLoader() {
   useEffect(() => {
     const start = () => { started.current = Date.now(); setShow(true); };
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download") || !a.href) return;
       const url = new URL(a.href, location.href);
@@ -47,9 +47,11 @@ export default function PageLoader() {
       if (form.dataset.loader === "off" || (form.method && form.method.toLowerCase() !== "get")) return;
       start();
     };
-    document.addEventListener("click", onClick);
-    document.addEventListener("submit", onSubmit);
-    return () => { document.removeEventListener("click", onClick); document.removeEventListener("submit", onSubmit); };
+    // Capture phase: Next.js <Link>/<Form> call preventDefault() in React's own
+    // handlers, so a normal bubbling listener would see every navigation as cancelled.
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("submit", onSubmit, true);
+    return () => { document.removeEventListener("click", onClick, true); document.removeEventListener("submit", onSubmit, true); };
   }, []);
 
   // Route changed → hide (after the minimum display time).

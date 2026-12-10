@@ -21,7 +21,7 @@ tour operators and transport providers** across Zambia. It's built to go with
 | **Trip planner** | Multi-stop itinerary: route, driving days (long drives split), fuel cost, suggested stays at your budget level, things to do in season, rainy-season warnings. You can save it, share a link or print it |
 | **Fuel calculator** | Any-to-any route, vehicle presets or your own vehicle, provincial pump prices, extra fuel on gravel and 4x4 tracks, return trips, cost per person, and warnings for long stretches without fuel |
 | **Currency** | Kwacha first. For providers that charge in USD, the USD price is shown as the real charge, with an approximate Kwacha figure |
-| **Loading screen** | A full-screen brand loader between pages, using the "Zambia Moves You" logo (see below) |
+| **Loading screen** | A full-screen loader between pages, showing the "Zambia Moves You" logo |
 | **Offline** | A service worker caches pages you've visited, and saved trips are stored on the device |
 
 ## Getting started
@@ -56,7 +56,6 @@ scripts/scrape.ts      public-data scraper for provider sites
 
 - **Exchange rate:** `EXCHANGE` in `src/lib/config.ts`. Use the Bank of Zambia rate.
 - **Fuel prices:** `FUEL` in `src/lib/config.ts`. Use the Energy Regulation Board's monthly schedule.
-- **"Zambia Moves You" logo:** add the official artwork as `public/brand/zambia-moves-you.png` (see `public/brand/README.md`). It isn't included in the repo, and you need permission to use it.
 - **Road distances:** `src/data/roads.ts` holds approximate figures. Check them against OSRM or Mapbox. Routes are drawn as straight lines between towns; a routing engine would give the real road shape.
 - **Map tiles:** `MAP.tileUrl` in `src/lib/config.ts` uses OpenStreetMap's public tiles, which are fine for a demo. Switch to a commercial tile provider (e.g. Mapbox or MapTiler) before launch.
 
