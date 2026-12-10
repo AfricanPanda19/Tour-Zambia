@@ -13,6 +13,7 @@ tour operators and transport providers** across Zambia. It's built to go with
 
 | Area | What it does |
 |---|---|
+| **Map** | Interactive map of destinations, main roads (by surface, with dry-season-only tracks) and fuel stops. Route maps also appear in the trip planner, the fuel calculator and on each destination page |
 | **Destinations** | 14 destinations across Zambia, with highlights, best months, rainy-season access and drive time from Lusaka |
 | **Accommodation** | Filter by destination, type, budget and maximum Kwacha price. Each listing has a detail page and an enquiry form |
 | **Tours & operators** | Tours by category and season, with operator profiles |
@@ -56,7 +57,8 @@ scripts/scrape.ts      public-data scraper for provider sites
 - **Exchange rate:** `EXCHANGE` in `src/lib/config.ts`. Use the Bank of Zambia rate.
 - **Fuel prices:** `FUEL` in `src/lib/config.ts`. Use the Energy Regulation Board's monthly schedule.
 - **"Zambia Moves You" logo:** add the official artwork as `public/brand/zambia-moves-you.png` (see `public/brand/README.md`). It isn't included in the repo, and you need permission to use it.
-- **Road distances:** `src/data/roads.ts` holds approximate figures. Check them against OSRM or Mapbox.
+- **Road distances:** `src/data/roads.ts` holds approximate figures. Check them against OSRM or Mapbox. Routes are drawn as straight lines between towns; a routing engine would give the real road shape.
+- **Map tiles:** `MAP.tileUrl` in `src/lib/config.ts` uses OpenStreetMap's public tiles, which are fine for a demo. Switch to a commercial tile provider (e.g. Mapbox or MapTiler) before launch.
 
 ## Adding real data with the scraper
 

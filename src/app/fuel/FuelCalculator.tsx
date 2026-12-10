@@ -5,6 +5,7 @@ import { fuelPrice, VEHICLES, type FuelType } from "@/lib/config";
 import { estimateFuel, findRoute, formatHours, isRainyMonth } from "@/lib/routing";
 import { formatZMW } from "@/lib/currency";
 import { LegList, SurfaceBar } from "@/components/RouteBits";
+import ZambiaMap from "@/components/map/ZambiaMap";
 
 const sortedNodes = [...NODES].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -90,6 +91,13 @@ export default function FuelCalculator({ initialFrom, initialTo }: { initialFrom
                 ⚠️ The longest stretch without reliable fuel is about <strong>{Math.round(result.est.longestDryStretchKm)} km</strong>. On rough roads your tank lasts roughly {Math.round(result.est.rangeKm)} km. Carry jerry cans or refuel at every opportunity.
               </div>
             )}
+            <div className="card overflow-hidden">
+              <ZambiaMap routes={[result.route.legs]} showFuel className="h-64 sm:h-80"
+                stops={[
+                  { lat: result.route.legs[0].from.lat, lng: result.route.legs[0].from.lng, label: "A", title: result.route.legs[0].from.name, start: true },
+                  { lat: result.route.legs.at(-1)!.to.lat, lng: result.route.legs.at(-1)!.to.lng, label: "B", title: result.route.legs.at(-1)!.to.name },
+                ]} />
+            </div>
             <div className="card space-y-4 p-5">
               <SurfaceBar bySurface={result.est.bySurface} />
               <LegList legs={result.route.legs} />

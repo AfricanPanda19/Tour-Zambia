@@ -33,7 +33,7 @@ export const DESTINATIONS: Destination[] = [
     summary: "Wildlife between the river and the escarpment. Canoe safaris, tiger fishing and game drives, just a few hours from Lusaka.",
     highlights: ["Canoe safaris", "Tiger fishing (catch & release)", "Elephants on the floodplain", "Boat cruises", "Chongwe River confluence"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "closed", rainyNote: "Most camps close roughly mid-Nov to Apr; roads become impassable.",
-    nodeId: "lower-zambezi", coordinates: { lat: -15.5, lng: 29.6 }, gradient: ["#0f5c6e", "#3aa0b3"], icon: "🛶",
+    nodeId: "lower-zambezi", coordinates: { lat: -15.66, lng: 29.45 }, gradient: ["#0f5c6e", "#3aa0b3"], icon: "🛶",
   },
   {
     id: "kafue", slug: "kafue-national-park", name: "Kafue National Park", province: "Central",

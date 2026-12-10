@@ -61,4 +61,12 @@ export const VEHICLES: VehiclePreset[] = [
   { id: "minibus", label: "Minibus / Quantum", fuel: "diesel", litresPer100km: 12, tankLitres: 70 },
 ];
 
+/** Map tiles. OpenStreetMap's public tiles are fine for a demo; for production
+ *  switch to a commercial provider (e.g. Mapbox or MapTiler) with an API key. */
+export const MAP = {
+  tileUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  zambiaBounds: [[-18.1, 21.9], [-8.2, 33.7]] as [[number, number], [number, number]],
+};
+
 export const RAINY_MONTHS = [11, 12, 1, 2, 3, 4];

@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 
 const TOP = [
   { href: "/destinations", label: "Destinations" },
+  { href: "/map", label: "Map" },
   { href: "/stay", label: "Stay" },
   { href: "/tours", label: "Tours" },
   { href: "/logistics", label: "Transport" },

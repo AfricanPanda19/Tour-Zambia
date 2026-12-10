@@ -4,6 +4,8 @@ import { getDestination, getDestinations, getLogistics, getOperators, getStays, 
 import { LogisticsCard, OperatorCard, StayCard, TourCard, Visual } from "@/components/Cards";
 import { EnquiryButton } from "@/components/EnquiryButton";
 import { findRoute, formatHours } from "@/lib/routing";
+import ZambiaMap from "@/components/map/ZambiaMap";
+import { nodeById } from "@/data/roads";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -66,6 +68,14 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
           <Link href="/logistics" className="mt-2 inline-block text-sm font-semibold text-brand-green hover:underline">Flights, buses and car hire →</Link>
         </div>
       </div>
+
+      <section className="container-app mt-6">
+        <div className="card overflow-hidden">
+          <ZambiaMap className="h-64 sm:h-80" destinations={[d]} showFuel
+            routes={fromLusaka ? [fromLusaka.legs] : []}
+            stops={d.nodeId !== "lusaka" ? [{ lat: nodeById("lusaka")!.lat, lng: nodeById("lusaka")!.lng, label: "★", title: "Lusaka", start: true }] : []} />
+        </div>
+      </section>
 
       <Block title={`Where to stay (${stays.length})`} empty="No listings here yet.">
         {stays.length > 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{stays.map((s) => <StayCard key={s.id} s={s} />)}</div>}

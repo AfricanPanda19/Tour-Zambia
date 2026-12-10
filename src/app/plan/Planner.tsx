@@ -8,6 +8,8 @@ import { estimateFuel, findRoute, formatHours, isRainyMonth, type Route } from "
 import { describePrice, formatZMW, toZmw } from "@/lib/currency";
 import type { Accommodation, Destination, Tier, Tour } from "@/lib/types";
 import { LegList } from "@/components/RouteBits";
+import ZambiaMap from "@/components/map/ZambiaMap";
+import { nodeById } from "@/data/roads";
 
 interface Stop { destId: string; nights: number }
 interface Props { destinations: Destination[]; stays: Accommodation[]; tours: Tour[]; operators: { id: string; name: string }[] }
@@ -151,6 +153,17 @@ export default function Planner({ destinations, stays, tours, operators }: Props
           <Stat label="Stays (est.)" value={formatZMW(plan.stayCost)} accent />
         </div>
         <p className="text-xs text-gray-500">Estimated total for fuel and accommodation: <strong className="text-ink">{formatZMW(plan.fuelCost + plan.stayCost)}</strong> for {people} {people === 1 ? "traveller" : "travellers"}. Park fees, food and activities are extra. USD prices are converted at an approximate rate.</p>
+
+        {stops.length > 0 && (
+          <div className="card no-print overflow-hidden">
+            <ZambiaMap className="h-64 sm:h-80"
+              routes={plan.hops.map((h) => h.route?.legs ?? [])}
+              stops={[
+                ...(() => { const n = nodeById(start)!; return [{ lat: n.lat, lng: n.lng, label: "★", title: `Start: ${n.name}`, start: true }]; })(),
+                ...plan.segments.map((seg, i) => ({ lat: seg.d.coordinates.lat, lng: seg.d.coordinates.lng, label: String(i + 1), title: `${i + 1}. ${seg.d.name} (${seg.stop.nights} nights)` })),
+              ]} />
+          </div>
+        )}
 
         {tripRainy && (
           <div className="rounded-2xl border border-brand-orange/30 bg-brand-orange-light p-4 text-sm text-brand-orange-dark">🌧️ Your trip starts in the rainy season (Nov–Apr). We've avoided dry-season-only tracks. Some parks and camps may be closed, so check before you travel.</div>

@@ -8,7 +8,7 @@ const TOOLS = [
   { href: "/fuel", title: "Calculate fuel costs", text: "Litres and Kwacha for any route, by vehicle.", icon: "⛽" },
   { href: "/tours", title: "Tours & operators", text: "Safaris, rafting, fishing, culture and more.", icon: "🦒" },
   { href: "/logistics", title: "Transport & logistics", text: "Car and 4x4 hire, buses, flights, transfers.", icon: "🚙" },
-  { href: "/destinations", title: "Explore destinations", text: "Parks, lakes, waterfalls and towns.", icon: "🧭" },
+  { href: "/map", title: "Explore the map", text: "Destinations, roads and fuel stops.", icon: "🧭" },
 ];
 
 export default async function Home() {
