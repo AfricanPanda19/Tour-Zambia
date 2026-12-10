@@ -13,7 +13,7 @@ tour operators and transport providers** across Zambia. It's built to go with
 
 | Area | What it does |
 |---|---|
-| **Map** | Interactive map of destinations, main roads (by surface, with dry-season-only tracks) and fuel stops. Route maps also appear in the trip planner, the fuel calculator and on each destination page |
+| **Map** | Google Maps (or OpenStreetMap when no key is set) showing destinations, main roads (by surface, with dry-season-only tracks) and fuel stops. Route maps also appear in the trip planner, the fuel calculator and on each destination page. "Navigate in Google Maps" buttons open turn-by-turn directions |
 | **Destinations** | 14 destinations across Zambia, with highlights, best months, rainy-season access and drive time from Lusaka |
 | **Accommodation** | Filter by destination, type, budget and maximum Kwacha price. Each listing has a detail page and an enquiry form |
 | **Tours & operators** | Tours by category and season, with operator profiles |
@@ -57,7 +57,23 @@ scripts/scrape.ts      public-data scraper for provider sites
 - **Exchange rate:** `EXCHANGE` in `src/lib/config.ts`. Use the Bank of Zambia rate.
 - **Fuel prices:** `FUEL` in `src/lib/config.ts`. Use the Energy Regulation Board's monthly schedule.
 - **Road distances:** `src/data/roads.ts` holds approximate figures. Check them against OSRM or Mapbox. Routes are drawn as straight lines between towns; a routing engine would give the real road shape.
-- **Map tiles:** `MAP.tileUrl` in `src/lib/config.ts` uses OpenStreetMap's public tiles, which are fine for a demo. Switch to a commercial tile provider (e.g. Mapbox or MapTiler) before launch.
+- **Google Maps key:** see *Setting up Google Maps* below. Without one, maps use OpenStreetMap's public tiles, which are fine for a demo but not for heavy traffic.
+
+## Setting up Google Maps
+
+Maps use Google Maps when a browser API key is set, and fall back to OpenStreetMap
+automatically when there's no key or Google fails to load (wrong key, billing off).
+The "Navigate in Google Maps" buttons work without a key.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and turn on billing. Google gives a free monthly allowance, but billing must be enabled.
+2. Under **APIs & Services → Library**, enable the **Maps JavaScript API**.
+3. Under **APIs & Services → Credentials**, create an **API key**, then restrict it:
+   - **Application restrictions:** Websites. Add your addresses, e.g. `https://your-app.vercel.app/*`, `https://*.zambiatourism.com/*` and `http://localhost:3000/*`.
+   - **API restrictions:** Maps JavaScript API only.
+4. Optional: under **Maps Management**, create a Map ID (JavaScript, vector). Without one, the app uses Google's `DEMO_MAP_ID`, which is fine for testing.
+5. Add the variables from `.env.example` in Vercel (**Project → Settings → Environment Variables**), then redeploy. For local development, put them in `.env.local`.
+
+The key is visible in the browser, as with any Google Maps website. The website restriction in step 3 is what stops others from using it.
 
 ## Adding real data with the scraper
 

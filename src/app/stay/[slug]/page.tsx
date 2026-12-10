@@ -5,6 +5,7 @@ import { StayCard, TourCard, Visual, stayIcon } from "@/components/Cards";
 import { PriceTag } from "@/components/PriceTag";
 import { DemoBadge } from "@/components/DemoBadge";
 import { EnquiryButton } from "@/components/EnquiryButton";
+import { NavigateButton } from "@/components/NavigateButton";
 
 export async function generateStaticParams() { return (await getStays()).map((s) => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,6 +43,9 @@ export default async function StayDetail({ params }: { params: Promise<{ slug: s
           {s.priceFrom?.note && <p className="mt-1 text-xs text-gray-500">{s.priceFrom.note}</p>}
           <div className="mt-4"><EnquiryButton name={s.name} contact={s.contact} booking={s.booking} /></div>
           <p className="mt-3 text-xs text-gray-500">Send an enquiry by WhatsApp or email. Online booking is coming soon.</p>
+          {(s.coordinates ?? d?.coordinates) && (
+            <div className="mt-3"><NavigateButton destination={(s.coordinates ?? d!.coordinates)} label={s.coordinates ? "Directions" : `Directions to ${d!.name.split(" —")[0]}`} className="btn-ghost w-full" /></div>
+          )}
           {d && <Link href={`/fuel?from=lusaka&to=${d.nodeId}`} className="mt-4 block text-sm font-semibold text-brand-green hover:underline">⛽ Fuel cost from Lusaka →</Link>}
         </aside>
       </div>

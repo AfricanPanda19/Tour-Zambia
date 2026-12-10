@@ -9,6 +9,8 @@ import { describePrice, formatZMW, toZmw } from "@/lib/currency";
 import type { Accommodation, Destination, Tier, Tour } from "@/lib/types";
 import { LegList } from "@/components/RouteBits";
 import ZambiaMap from "@/components/map/ZambiaMap";
+import { NavigateButton } from "@/components/NavigateButton";
+import { MAX_WAYPOINTS } from "@/lib/directions";
 import { nodeById } from "@/data/roads";
 
 interface Stop { destId: string; nights: number }
@@ -162,6 +164,18 @@ export default function Planner({ destinations, stays, tours, operators }: Props
                 ...(() => { const n = nodeById(start)!; return [{ lat: n.lat, lng: n.lng, label: "★", title: `Start: ${n.name}`, start: true }]; })(),
                 ...plan.segments.map((seg, i) => ({ lat: seg.d.coordinates.lat, lng: seg.d.coordinates.lng, label: String(i + 1), title: `${i + 1}. ${seg.d.name} (${seg.stop.nights} nights)` })),
               ]} />
+            {(() => {
+              const s = nodeById(start)!;
+              const pts = plan.segments.map((seg) => seg.d.coordinates);
+              const dest = returnHome ? { lat: s.lat, lng: s.lng } : pts[pts.length - 1];
+              const waypoints = returnHome ? pts : pts.slice(0, -1);
+              return (
+                <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 p-3">
+                  <NavigateButton origin={{ lat: s.lat, lng: s.lng }} destination={dest} waypoints={waypoints} label="Open whole trip in Google Maps" className="btn-ghost" />
+                  {waypoints.length > MAX_WAYPOINTS && <span className="text-xs text-gray-500">Google Maps shows the first {MAX_WAYPOINTS} stops.</span>}
+                </div>
+              );
+            })()}
           </div>
         )}
 

@@ -5,6 +5,7 @@ import { LogisticsCard, OperatorCard, StayCard, TourCard, Visual } from "@/compo
 import { EnquiryButton } from "@/components/EnquiryButton";
 import { findRoute, formatHours } from "@/lib/routing";
 import ZambiaMap from "@/components/map/ZambiaMap";
+import { NavigateButton } from "@/components/NavigateButton";
 import { nodeById } from "@/data/roads";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -38,6 +39,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/plan?stops=${d.id}:2`} className="btn-accent">Add to a trip</Link>
               <Link href={`/fuel?from=lusaka&to=${d.nodeId}`} className="btn-ghost">⛽ Fuel from Lusaka</Link>
+              <NavigateButton destination={d.coordinates} label="Directions" />
             </div>
           </div>
         </div>

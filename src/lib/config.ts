@@ -61,8 +61,15 @@ export const VEHICLES: VehiclePreset[] = [
   { id: "minibus", label: "Minibus / Quantum", fuel: "diesel", litresPer100km: 12, tankLitres: 70 },
 ];
 
-/** Map tiles. OpenStreetMap's public tiles are fine for a demo; for production
- *  switch to a commercial provider (e.g. Mapbox or MapTiler) with an API key. */
+/** Maps use Google Maps when a browser API key is set (see README), and fall
+ *  back to OpenStreetMap (Leaflet) when there's no key or Google fails to load. */
+export const GOOGLE_MAPS = {
+  apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "",
+  /** A Map ID from Google Cloud (needed for custom markers). DEMO_MAP_ID is Google's test ID. */
+  mapId: process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID",
+};
+
+/** OpenStreetMap fallback tiles. */
 export const MAP = {
   tileUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

@@ -6,6 +6,7 @@ import { estimateFuel, findRoute, formatHours, isRainyMonth } from "@/lib/routin
 import { formatZMW } from "@/lib/currency";
 import { LegList, SurfaceBar } from "@/components/RouteBits";
 import ZambiaMap from "@/components/map/ZambiaMap";
+import { NavigateButton } from "@/components/NavigateButton";
 
 const sortedNodes = [...NODES].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -99,6 +100,9 @@ export default function FuelCalculator({ initialFrom, initialTo }: { initialFrom
                 ]} />
             </div>
             <div className="card space-y-4 p-5">
+              <NavigateButton className="btn-primary w-full sm:w-auto"
+                origin={{ lat: result.route.legs[0].from.lat, lng: result.route.legs[0].from.lng }}
+                destination={{ lat: result.route.legs.at(-1)!.to.lat, lng: result.route.legs.at(-1)!.to.lng }} />
               <SurfaceBar bySurface={result.est.bySurface} />
               <LegList legs={result.route.legs} />
             </div>
