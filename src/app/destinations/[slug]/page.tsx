@@ -7,6 +7,7 @@ import { findRoute, formatHours } from "@/lib/routing";
 import ZambiaMap from "@/components/map/ZambiaMap";
 import { NavigateButton } from "@/components/NavigateButton";
 import { nodeById } from "@/data/roads";
+import { categoryById } from "@/data/categories";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -35,6 +36,11 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <div className="text-xs font-bold uppercase tracking-widest text-brand-orange">{d.province} Province</div>
             <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{d.name}</h1>
             <p className="mt-1 font-medium text-brand-green">{d.tagline}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {d.categories.map((c) => { const cat = categoryById(c)!; return (
+                <Link key={c} href={`/destinations?category=${c}`} className="chip hover:bg-brand-green hover:text-white">{cat.icon} {cat.label}</Link>
+              ); })}
+            </div>
             <p className="mt-3 text-gray-700">{d.summary}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/plan?stops=${d.id}:2`} className="btn-accent">Add to a trip</Link>

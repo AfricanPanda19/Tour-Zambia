@@ -7,6 +7,7 @@ import { LOGISTICS } from "@/data/logistics";
 import { OPERATORS, TOURS } from "@/data/tours";
 import scraped from "@/data/scraped.json";
 import { slugify } from "@/data/helpers";
+import { categoryById } from "@/data/categories";
 import type { Accommodation, AccommodationType, LogisticsKind, Tier, TourCategory } from "./types";
 
 /** Shape written by scripts/scrape.ts. */
@@ -52,7 +53,9 @@ const strip = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).f
 
 const STAYS = mergeScraped(ACCOMMODATION);
 
-export async function getDestinations() { return DESTINATIONS; }
+export async function getDestinations(category?: string) {
+  return category ? DESTINATIONS.filter((d) => d.categories.some((c) => c === category)) : DESTINATIONS;
+}
 export async function getDestination(slugOrId: string) {
   return DESTINATIONS.find((d) => d.slug === slugOrId || d.id === slugOrId) ?? null;
 }
@@ -95,7 +98,7 @@ export async function search(q: string) {
   if (!needle) return { destinations: [], stays: [], tours: [], operators: [], logistics: [] };
   const hit = (...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(needle));
   return {
-    destinations: DESTINATIONS.filter((d) => hit(d.name, d.tagline, d.province, ...d.highlights)),
+    destinations: DESTINATIONS.filter((d) => hit(d.name, d.tagline, d.province, ...d.highlights, ...d.categories.map((c) => categoryById(c)?.label))),
     stays: STAYS.filter((s) => hit(s.name, s.summary, s.type, destName(s.destinationId))),
     tours: TOURS.filter((t) => hit(t.name, t.summary, t.category, destName(t.destinationId))),
     operators: OPERATORS.filter((o) => hit(o.name, o.summary, destName(o.destinationId))),

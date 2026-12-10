@@ -3,6 +3,8 @@
 // reshaping the data: every bookable listing carries a `booking` config that
 // says HOW it can be booked. Today everything is "enquiry".
 
+import type { DestinationCategory } from "@/data/categories";
+
 export type Currency = "ZMW" | "USD";
 
 export type PriceUnit =
@@ -143,6 +145,7 @@ export interface Destination {
   province: Province;
   tagline: string;
   summary: string;
+  categories: DestinationCategory[]; // a destination can be in several
   highlights: string[];
   bestMonths: number[];
   rainySeason: RainySeasonAccess;
