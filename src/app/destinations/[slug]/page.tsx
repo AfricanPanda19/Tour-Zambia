@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDestination, getDestinations, getLogistics, getOperators, getStays, getTours } from "@/lib/repo";
-import { LogisticsCard, OperatorCard, StayCard, TourCard, Visual } from "@/components/Cards";
+import { DestinationCard, LogisticsCard, OperatorCard, StayCard, TourCard, Visual } from "@/components/Cards";
 import { EnquiryButton } from "@/components/EnquiryButton";
 import { findRoute, formatHours } from "@/lib/routing";
 import ZambiaMap from "@/components/map/ZambiaMap";
@@ -23,7 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
   const d = await getDestination((await params).slug);
   if (!d) notFound();
-  const [stays, tours, operators, logistics] = await Promise.all([getStays({ destination: d.id }), getTours({ destination: d.id }), getOperators(), getLogistics({ area: d.id })]);
+  const nearby = (await Promise.all((d.nearby ?? []).map((id) => getDestination(id)))).filter((x): x is NonNullable<typeof x> => !!x);
+  const [ownStays, ownTours, operators] = await Promise.all([getStays({ destination: d.id }), getTours({ destination: d.id }), getOperators()]);
+  // Remote sites (e.g. waterfalls) often have no listings of their own: show what's nearby instead.
+  const useNearbyStays = ownStays.length === 0 && nearby.length > 0;
+  const useNearbyTours = ownTours.length === 0 && nearby.length > 0;
+  const stays = useNearbyStays ? (await Promise.all(nearby.map((n) => getStays({ destination: n.id })))).flat() : ownStays;
+  const tours = useNearbyTours ? (await Promise.all(nearby.map((n) => getTours({ destination: n.id })))).flat() : ownTours;
+  const logistics = [...new Map((await Promise.all([d.id, ...nearby.map((n) => n.id)].map((area) => getLogistics({ area }))))
+    .flat().map((l) => [l.id, l])).values()];
   const localOps = operators.filter((o) => o.destinationId === d.id);
   const fromLusaka = d.nodeId !== "lusaka" ? findRoute("lusaka", d.nodeId, true) ?? findRoute("lusaka", d.nodeId) : null;
 
@@ -33,7 +41,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <Visual gradient={d.gradient} icon={d.icon} className="h-48 sm:h-64" />
         <div className="container-app relative -mt-12">
           <div className="card p-5 sm:p-6">
-            <div className="text-xs font-bold uppercase tracking-widest text-brand-orange">{d.province} Province</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-orange">{d.province} Province</span>
+              {d.significance === "major" && <span className="chip-orange">★ Major</span>}
+            </div>
             <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{d.name}</h1>
             <p className="mt-1 font-medium text-brand-green">{d.tagline}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -47,6 +58,11 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               <Link href={`/fuel?from=lusaka&to=${d.nodeId}`} className="btn-ghost">⛽ Fuel from Lusaka</Link>
               <NavigateButton destination={d.coordinates} label="Directions" />
             </div>
+            {d.sourceUrl && (
+              <p className="mt-4 text-xs text-gray-500">
+                Based on <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-green hover:underline">zambiatourism.com ↗</a>
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -55,6 +71,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <div className="card p-4">
           <h2 className="font-bold">Highlights</h2>
           <ul className="mt-2 space-y-1 text-sm text-gray-700">{d.highlights.map((h) => <li key={h}>• {h}</li>)}</ul>
+          {d.facts && d.facts.length > 0 && (
+            <dl className="mt-4 divide-y divide-gray-100 border-t border-gray-100 text-sm">
+              {d.facts.map((f) => (
+                <div key={f.label} className="flex justify-between gap-3 py-1.5">
+                  <dt className="shrink-0 text-gray-500">{f.label}</dt>
+                  <dd className="text-right font-medium text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
         <div className="card p-4">
           <h2 className="font-bold">When to go</h2>
@@ -70,9 +96,11 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         </div>
         <div className="card p-4">
           <h2 className="font-bold">Getting there</h2>
+          {d.access && <p className="mt-2 text-sm text-gray-700">{d.access}</p>}
           {fromLusaka ? (
             <p className="mt-2 text-sm text-gray-700">From Lusaka by road: about <strong>{fromLusaka.km} km</strong>, roughly <strong>{formatHours(fromLusaka.hours)}</strong> of driving.</p>
           ) : <p className="mt-2 text-sm text-gray-700">You're in the capital. Most road trips start here.</p>}
+          {d.locationApprox && <p className="mt-2 text-xs text-brand-orange-dark">Map position and road distances are approximate.</p>}
           <Link href="/logistics" className="mt-2 inline-block text-sm font-semibold text-brand-green hover:underline">Flights, buses and car hire →</Link>
         </div>
       </div>
@@ -85,12 +113,20 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         </div>
       </section>
 
-      <Block title={`Where to stay (${stays.length})`} empty="No listings here yet.">
+      {nearby.length > 0 && (
+        <Block title="Nearby">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{nearby.map((n) => <DestinationCard key={n.id} d={n} />)}</div>
+        </Block>
+      )}
+
+      <Block title={useNearbyStays ? `Places to stay nearby (${stays.length})` : `Where to stay (${stays.length})`} empty="No listings here yet.">
         {stays.length > 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{stays.map((s) => <StayCard key={s.id} s={s} />)}</div>}
       </Block>
-      <Block title={`Tours & activities (${tours.length})`} empty="No tours listed yet.">
-        {tours.length > 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tours.map((t) => <TourCard key={t.id} t={t} operator={operators.find((o) => o.id === t.operatorId)} />)}</div>}
-      </Block>
+      {!(useNearbyTours && tours.length === 0) && (
+        <Block title={useNearbyTours ? `Tours & activities nearby (${tours.length})` : `Tours & activities (${tours.length})`} empty="No tours listed yet.">
+          {tours.length > 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tours.map((t) => <TourCard key={t.id} t={t} operator={operators.find((o) => o.id === t.operatorId)} />)}</div>}
+        </Block>
+      )}
       {localOps.length > 0 && (
         <Block title="Local tour operators"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{localOps.map((o) => <OperatorCard key={o.id} o={o} />)}</div></Block>
       )}

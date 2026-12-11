@@ -146,7 +146,19 @@ export interface Destination {
   tagline: string;
   summary: string;
   categories: DestinationCategory[]; // a destination can be in several
+  /** Used to split a category into major and minor sites (e.g. waterfalls). */
+  significance?: "major" | "minor";
   highlights: string[];
+  /** Key facts shown as a table, e.g. Height, River, Nearest town. */
+  facts?: { label: string; value: string }[];
+  /** How to get there, in words. */
+  access?: string;
+  /** Related destinations shown on the detail page (ids). */
+  nearby?: string[];
+  /** The zambiatourism.com page this entry is based on. */
+  sourceUrl?: string;
+  /** True when the map position is approximate and needs checking. */
+  locationApprox?: boolean;
   bestMonths: number[];
   rainySeason: RainySeasonAccess;
   rainyNote?: string;

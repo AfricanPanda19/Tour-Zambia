@@ -1,16 +1,18 @@
 import type { Destination } from "@/lib/types";
+import { WATERFALLS } from "./waterfalls";
 
 // Seed content written for the demo. Descriptions are general and should be
 // replaced with editorial content from zambiatourism.com before launch.
-export const DESTINATIONS: Destination[] = [
+const CORE: Destination[] = [
   {
-    id: "livingstone", slug: "livingstone-victoria-falls", name: "Livingstone & Victoria Falls", province: "Southern",
-    tagline: "The adventure capital beside Mosi-oa-Tunya",
-    summary: "Home of Mosi-oa-Tunya — 'the smoke that thunders'. Walk the rainforest trail, swim near the lip of the falls in the dry season, raft the Batoka Gorge or cruise the upper Zambezi at sunset.",
-    categories: ["cities", "waterfalls", "national-parks", "lakes-rivers", "heritage-museums"],
-    highlights: ["Victoria Falls (Mosi-oa-Tunya)", "White-water rafting", "Sunset river cruises", "Mosi-oa-Tunya National Park rhino walks", "Livingstone Museum"],
+    id: "livingstone", slug: "livingstone", name: "Livingstone", province: "Southern",
+    tagline: "Zambia's adventure capital, beside Victoria Falls",
+    summary: "The tourism capital, 11 km from Victoria Falls (Mosi-oa-Tunya). Raft the Batoka Gorge, cruise the upper Zambezi at sunset, walk with rhino in Mosi-oa-Tunya National Park and visit the Livingstone Museum.",
+    categories: ["cities", "national-parks", "lakes-rivers", "heritage-museums"],
+    highlights: ["Victoria Falls, 11 km away", "White-water rafting", "Sunset river cruises", "Mosi-oa-Tunya National Park rhino walks", "Livingstone Museum"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "open", rainyNote: "Falls at peak flow Feb–May: spectacular spray, but some activities pause.",
-    nodeId: "livingstone", coordinates: { lat: -17.8419, lng: 25.8543 }, gradient: ["#1a7f3c", "#4fb06d"], icon: "🌊",
+    nodeId: "livingstone", coordinates: { lat: -17.8419, lng: 25.8543 }, gradient: ["#1a7f3c", "#4fb06d"], icon: "🚣",
+    nearby: ["victoria-falls", "ngonye-falls"],
   },
   {
     id: "lusaka", slug: "lusaka", name: "Lusaka", province: "Lusaka",
@@ -97,19 +99,21 @@ export const DESTINATIONS: Destination[] = [
     id: "lake-tanganyika", slug: "lake-tanganyika", name: "Lake Tanganyika — Mpulungu", province: "Northern",
     tagline: "Beaches and crystal water in the far north",
     summary: "Zambia's port on the world's longest freshwater lake. Snorkel with colourful cichlid fish, relax on sandy coves, and visit nearby Kalambo Falls.",
-    categories: ["lakes-rivers", "waterfalls", "national-parks"],
+    categories: ["lakes-rivers", "national-parks"],
     highlights: ["Snorkelling with cichlids", "Kalambo Falls", "Sandy coves", "Fishing", "Nsumbu National Park"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "mpulungu", coordinates: { lat: -8.76, lng: 31.11 }, gradient: ["#0b6e8a", "#41b3c9"], icon: "🏝️",
+    nearby: ["kalambo-falls"],
   },
   {
-    id: "kasama", slug: "kasama-northern-waterfalls", name: "Kasama & the Northern Waterfalls", province: "Northern",
-    tagline: "Rock art and a string of waterfalls",
-    summary: "A base for exploring Chishimba Falls, Lumangwe and Kabwelume falls, and the Mwela rock paintings.",
-    categories: ["waterfalls", "heritage-museums", "ceremonies-culture"],
-    highlights: ["Chishimba Falls", "Lumangwe Falls", "Mwela rock art", "Bemba heritage"],
+    id: "kasama", slug: "kasama", name: "Kasama", province: "Northern",
+    tagline: "Rock art, Bemba heritage and nearby waterfalls",
+    summary: "Capital of Northern Province and a base for the Mwela rock paintings, Bemba heritage sites and the region's waterfalls, including Chishimba Falls just 33 km away.",
+    categories: ["heritage-museums", "ceremonies-culture"],
+    highlights: ["Mwela rock paintings", "Bemba heritage", "Chishimba Falls (33 km)", "Gateway to Lumangwe and Kalambo falls"],
     bestMonths: [4, 5, 6, 7, 8], rainySeason: "open",
-    nodeId: "kasama", coordinates: { lat: -10.21, lng: 31.18 }, gradient: ["#285e8e", "#5a95c7"], icon: "💧",
+    nodeId: "kasama", coordinates: { lat: -10.21, lng: 31.18 }, gradient: ["#285e8e", "#5a95c7"], icon: "🪨",
+    nearby: ["chishimba-falls", "mutumuna-falls", "lumangwe-falls", "kalambo-falls"],
   },
   {
     id: "copperbelt", slug: "copperbelt", name: "Copperbelt — Kitwe & Ndola", province: "Copperbelt",
@@ -130,3 +134,5 @@ export const DESTINATIONS: Destination[] = [
     nodeId: "chipata", coordinates: { lat: -13.64, lng: 32.64 }, gradient: ["#6e8a1f", "#a6c04f"], icon: "🥁",
   },
 ];
+
+export const DESTINATIONS: Destination[] = [...CORE, ...WATERFALLS];

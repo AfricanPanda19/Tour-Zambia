@@ -73,13 +73,16 @@ export default function Planner({ destinations, stays, tours, operators }: Props
       const leave = addDays(startDate, day);
       const months = new Set<number>(); for (let k = 0; k <= s.nights; k++) months.add(addDays(arrive, k).getMonth() + 1);
       const rainy = [...months].some(isRainyMonth);
-      const options = stays.filter((x) => x.destinationId === d.id && x.priceFrom).sort((a, b) => toZmw(a.priceFrom!) - toZmw(b.priceFrom!));
+      // Waterfalls and other remote sites may have no listings: fall back to nearby destinations.
+      const own = stays.filter((x) => x.destinationId === d.id && x.priceFrom);
+      const pool = own.length ? own : stays.filter((x) => (d.nearby ?? []).includes(x.destinationId) && x.priceFrom);
+      const options = pool.sort((a, b) => toZmw(a.priceFrom!) - toZmw(b.priceFrom!));
       const pick = options.find((x) => x.tier === style) ?? (style === "luxury" ? options[options.length - 1] : options[0]);
       if (pick?.priceFrom) {
         const perNight = toZmw(pick.priceFrom) * (pick.priceFrom.unit.startsWith("per person") ? people : 1);
         stayCost += perNight * s.nights;
       }
-      const things = tours.filter((t) => t.destinationId === d.id && (!t.seasonalMonths || [...months].some((m) => t.seasonalMonths!.includes(m))));
+      const things = tours.filter((t) => (t.destinationId === d.id || (d.nearby ?? []).includes(t.destinationId)) && (!t.seasonalMonths || [...months].some((m) => t.seasonalMonths!.includes(m))));
       return { stop: s, d, hop, driveDays, arrive, leave, rainy, pick, alternatives: options.filter((o) => o.id !== pick?.id).slice(0, 2), things };
     });
     const finalHop = returnHome ? hops[hops.length - 1] : null;

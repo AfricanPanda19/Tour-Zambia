@@ -33,7 +33,20 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         <p className="mb-4 text-sm text-gray-500">
           {shown.length} {shown.length === 1 ? "destination" : "destinations"}{active && <> in <strong className="text-ink">{categoryById(active)!.label}</strong></>}
         </p>
-        {shown.length ? (
+        {shown.length && active && shown.every((d) => d.significance) ? (
+          <div className="space-y-8">
+            {(["major", "minor"] as const).map((level) => {
+              const group = shown.filter((d) => (d.significance ?? "minor") === level);
+              if (!group.length) return null;
+              return (
+                <section key={level}>
+                  <h2 className="mb-3 text-lg font-extrabold">{level === "major" ? "★ Major" : "Minor"} {categoryById(active)!.label.toLowerCase()} <span className="text-sm font-medium text-gray-400">({group.length})</span></h2>
+                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{group.map((d) => <DestinationCard key={d.id} d={d} />)}</div>
+                </section>
+              );
+            })}
+          </div>
+        ) : shown.length ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{shown.map((d) => <DestinationCard key={d.id} d={d} />)}</div>
         ) : (
           <p className="py-12 text-center text-gray-500">No destinations in this category yet. <Link href="/destinations" className="font-semibold text-brand-green">See all destinations</Link></p>

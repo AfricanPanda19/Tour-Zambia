@@ -18,7 +18,10 @@ export function Visual({ gradient, icon, className = "h-36" }: { gradient: [stri
 export function DestinationCard({ d }: { d: Destination }) {
   return (
     <Link href={`/destinations/${d.slug}`} className="card group block overflow-hidden">
-      <Visual gradient={d.gradient} icon={d.icon} />
+      <div className="relative">
+        <Visual gradient={d.gradient} icon={d.icon} />
+        {d.significance === "major" && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-orange-dark">★ Major</span>}
+      </div>
       <div className="p-4">
         <div className="text-xs font-semibold uppercase tracking-wide text-brand-orange">{d.province} Province</div>
         <h3 className="mt-0.5 font-bold group-hover:text-brand-green">{d.name}</h3>

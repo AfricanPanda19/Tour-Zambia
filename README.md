@@ -14,7 +14,7 @@ tour operators and transport providers** across Zambia. It's built to go with
 | Area | What it does |
 |---|---|
 | **Map** | Google Maps (or OpenStreetMap when no key is set) showing destinations, main roads (by surface, with dry-season-only tracks) and fuel stops. Route maps also appear in the trip planner, the fuel calculator and on each destination page. "Navigate in Google Maps" buttons open turn-by-turn directions |
-| **Destinations** | 14 destinations across Zambia, with highlights, best months, rainy-season access and drive time from Lusaka |
+| **Destinations** | 28 destinations, filterable by category (cities, waterfalls, national parks, ceremonies & culture, lakes & rivers, heritage & museums). Includes all 14 waterfalls (5 major, 9 minor), based on zambiatourism.com, with facts, directions and nearby stays |
 | **Accommodation** | Filter by destination, type, budget and maximum Kwacha price. Each listing has a detail page and an enquiry form |
 | **Tours & operators** | Tours by category and season, with operator profiles |
 | **Transport & logistics** | Car and 4x4 hire, buses, domestic and charter flights, transfers |
