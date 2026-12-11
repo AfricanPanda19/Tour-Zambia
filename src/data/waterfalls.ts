@@ -15,7 +15,7 @@ export const WATERFALLS: Destination[] = [
     id: "victoria-falls", slug: "victoria-falls", name: "Victoria Falls (Mosi-oa-Tunya)", province: "Southern",
     tagline: "The Smoke that Thunders",
     summary: "The Zambezi drops more than 100 metres along a basalt cliff almost 1.7 km wide, forming the largest curtain of falling water on Earth. A rainforest trail on the facing cliff, the Knife-edge Bridge, Livingstone Island and Devil's Pool give very different views through the year.",
-    categories: ["waterfalls", "national-parks", "heritage-museums", "lakes-rivers"], significance: "major",
+    categories: ["waterfalls", "heritage-museums", "lakes-rivers"], significance: "major",
     highlights: ["Rainforest trail and Knife-edge Bridge", "Boiling Pot and Batoka Gorge", "Livingstone Island and Devil's Pool (low water)", "Victoria Falls Bridge", "Lunar rainbow on full-moon nights"],
     facts: [
       { label: "Height", value: "108 m" }, { label: "Width", value: "1,688 m" }, { label: "River", value: "Zambezi" },
@@ -76,7 +76,7 @@ export const WATERFALLS: Destination[] = [
     id: "ngonye-falls", slug: "ngonye-falls", name: "Ngonye Falls (Sioma Falls)", province: "Western",
     tagline: "A horseshoe of the upper Zambezi",
     summary: "A great volume of the Zambezi pours over a staggered 20-metre, horseshoe-shaped drop where the river leaves the Kalahari sands for basalt. On either side the river runs underneath the rock, and you can stand above it and hear the water flowing below.",
-    categories: ["waterfalls", "national-parks"], significance: "major",
+    categories: ["waterfalls", "lakes-rivers"], significance: "major",
     highlights: ["Horseshoe-shaped falls", "River flowing beneath the rock", "Ngonye Falls National Park camping", "Dugout canoe crossing to the best viewpoint"],
     facts: [
       { label: "Height", value: "20 m (staggered)" }, { label: "River", value: "Zambezi" },
@@ -86,7 +86,7 @@ export const WATERFALLS: Destination[] = [
     bestMonths: [6, 7, 8, 9, 10], rainySeason: "open",
     rainyNote: "Best for photos around June–July. Rafting is best from February to May; wildlife from July to November.",
     nodeId: "sioma", coordinates: { lat: -16.65, lng: 23.57 }, gradient: teal, icon: "💧",
-    nearby: ["mongu"], sourceUrl: `${SRC}ngonye-falls/`, locationApprox: true,
+    nearby: ["sioma-ngwezi", "mongu", "zambezi-river"], sourceUrl: `${SRC}ngonye-falls/`, locationApprox: true,
   },
 
   // ---------- Minor ----------

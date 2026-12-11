@@ -1,5 +1,8 @@
 import type { Destination } from "@/lib/types";
 import { WATERFALLS } from "./waterfalls";
+import { PARKS } from "./parks";
+import { WATERS } from "./waters";
+import { TOWNS } from "./towns";
 
 // Seed content written for the demo. Descriptions are general and should be
 // replaced with editorial content from zambiatourism.com before launch.
@@ -8,11 +11,13 @@ const CORE: Destination[] = [
     id: "livingstone", slug: "livingstone", name: "Livingstone", province: "Southern",
     tagline: "Zambia's adventure capital, beside Victoria Falls",
     summary: "The tourism capital, 11 km from Victoria Falls (Mosi-oa-Tunya). Raft the Batoka Gorge, cruise the upper Zambezi at sunset, walk with rhino in Mosi-oa-Tunya National Park and visit the Livingstone Museum.",
-    categories: ["cities", "national-parks", "lakes-rivers", "heritage-museums"],
+    categories: ["cities", "lakes-rivers", "heritage-museums"],
     highlights: ["Victoria Falls, 11 km away", "White-water rafting", "Sunset river cruises", "Mosi-oa-Tunya National Park rhino walks", "Livingstone Museum"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "open", rainyNote: "Falls at peak flow Feb–May: spectacular spray, but some activities pause.",
     nodeId: "livingstone", coordinates: { lat: -17.8419, lng: 25.8543 }, gradient: ["#1a7f3c", "#4fb06d"], icon: "🚣",
-    nearby: ["victoria-falls", "ngonye-falls"],
+    facts: [{ label: "Founded", value: "1905" }, { label: "Former capital", value: "1911–1935" }, { label: "To Victoria Falls", value: "About 11 km" }],
+    nearby: ["victoria-falls", "mosi-oa-tunya", "zambezi-river", "simalaha", "ngonye-falls"],
+    sourceUrl: "https://www.zambiatourism.com/towns/livingstone/",
   },
   {
     id: "lusaka", slug: "lusaka", name: "Lusaka", province: "Lusaka",
@@ -22,6 +27,8 @@ const CORE: Destination[] = [
     highlights: ["Kabwata Cultural Village", "Lusaka National Museum", "Lilayi Elephant Nursery", "Sunday craft markets", "Munda Wanga Environmental Park", "Lusaka National Park"],
     bestMonths: [4, 5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "lusaka", coordinates: { lat: -15.3875, lng: 28.3228 }, gradient: ["#f07c12", "#f7a94b"], icon: "🏙️",
+    nearby: ["lusaka-national-park", "blue-lagoon", "lower-zambezi", "kabwe"],
+    sourceUrl: "https://www.zambiatourism.com/towns/lusaka/",
   },
   {
     id: "south-luangwa", slug: "south-luangwa", name: "South Luangwa National Park", province: "Eastern",
@@ -31,6 +38,9 @@ const CORE: Destination[] = [
     highlights: ["Leopard night drives", "Walking safaris", "Thornicroft's giraffe", "Carmine bee-eater colonies", "Kawaza village visits"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "limited", rainyNote: "Many bush camps close Nov–Apr; Mfuwe-area lodges stay open for 'emerald season' safaris.",
     nodeId: "mfuwe", coordinates: { lat: -13.0983, lng: 31.7863 }, gradient: ["#8a5a1f", "#d29a4a"], icon: "🐆",
+    facts: [{ label: "Area", value: "9,050 km²" }, { label: "Founded", value: "1972" }, { label: "Birds", value: "About 400 species" }, { label: "Hub", value: "Mfuwe (airport)" }],
+    nearby: ["luangwa-river", "luambe", "north-luangwa", "chipata"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/national-parks/south-luangwa-national-park/",
   },
   {
     id: "lower-zambezi", slug: "lower-zambezi", name: "Lower Zambezi National Park", province: "Lusaka",
@@ -40,6 +50,9 @@ const CORE: Destination[] = [
     highlights: ["Canoe safaris", "Tiger fishing (catch & release)", "Elephants on the floodplain", "Boat cruises", "Chongwe River confluence"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "closed", rainyNote: "Most camps close roughly mid-Nov to Apr; roads become impassable.",
     nodeId: "lower-zambezi", coordinates: { lat: -15.66, lng: 29.45 }, gradient: ["#0f5c6e", "#3aa0b3"], icon: "🛶",
+    facts: [{ label: "Area", value: "4,092 km²" }, { label: "Founded", value: "1983" }, { label: "Across the river", value: "Mana Pools, Zimbabwe" }, { label: "Best fishing", value: "Sep–Oct" }],
+    nearby: ["zambezi-river", "lake-kariba", "siavonga"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/national-parks/lower-zambezi-national-park/",
   },
   {
     id: "kafue", slug: "kafue-national-park", name: "Kafue National Park", province: "Central",
@@ -49,15 +62,21 @@ const CORE: Destination[] = [
     highlights: ["Busanga Plains (dry season)", "Kafue River boat trips", "Lake Itezhi-Tezhi", "Wild dog and cheetah", "Hot-air balloon safaris"],
     bestMonths: [6, 7, 8, 9, 10], rainySeason: "limited", rainyNote: "Lodges on the M9 stay open; Busanga Plains are flooded and closed in the wet season.",
     nodeId: "kafue-np", coordinates: { lat: -14.98, lng: 26.0 }, gradient: ["#5b7d1f", "#9cc04a"], icon: "🦁",
+    facts: [{ label: "Area", value: "22,400 km²" }, { label: "Founded", value: "1924" }, { label: "Airstrips", value: "Chunga, Ngoma, Lufupa" }],
+    nearby: ["kafue-river", "blue-lagoon", "lochinvar", "solwezi"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/national-parks/kafue-national-park/",
   },
   {
-    id: "siavonga", slug: "lake-kariba-siavonga", name: "Lake Kariba — Siavonga", province: "Southern",
+    id: "siavonga", slug: "lake-kariba-siavonga", name: "Siavonga (Lake Kariba)", province: "Southern",
     tagline: "Lake-side weekends and houseboats",
     summary: "A favourite getaway from Lusaka: boating, kapenta-fish sundowners, houseboats and views of the Kariba Dam wall.",
-    categories: ["lakes-rivers"],
+    categories: ["cities", "lakes-rivers"],
     highlights: ["Houseboat cruises", "Kariba Dam wall", "Fishing", "Sunset boat trips", "Water sports"],
     bestMonths: [4, 5, 6, 7, 8, 9], rainySeason: "open",
     nodeId: "siavonga", coordinates: { lat: -16.538, lng: 28.709 }, gradient: ["#1565a8", "#4d9de0"], icon: "⛵",
+    facts: [{ label: "From Lusaka", value: "About 2.5 hours on tar" }, { label: "Border", value: "Kariba crossing to Zimbabwe" }],
+    nearby: ["lake-kariba", "lower-zambezi", "zambezi-river"],
+    sourceUrl: "https://www.zambiatourism.com/towns/siavonga/",
   },
   {
     id: "kasanka", slug: "kasanka", name: "Kasanka National Park", province: "Central",
@@ -67,6 +86,9 @@ const CORE: Destination[] = [
     highlights: ["Bat migration (Oct–Dec)", "Sitatunga from the tree hide", "Birding", "Lakes and papyrus swamps"],
     bestMonths: [7, 8, 9, 10, 11, 12], rainySeason: "limited",
     nodeId: "kasanka", coordinates: { lat: -12.58, lng: 30.25 }, gradient: ["#3b3b6d", "#7a6fb0"], icon: "🦇",
+    facts: [{ label: "Area", value: "450 km²" }, { label: "Bats", value: "About 10 million, Oct–Dec" }, { label: "Managed by", value: "Kasanka Trust (since 1985)" }],
+    nearby: ["lavushi-manda", "bangweulu", "kundalila-falls"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/national-parks/kasanka-national-park/",
   },
   {
     id: "shiwa", slug: "shiwa-ngandu", name: "Shiwa Ng'andu & Kapishya", province: "Muchinga",
@@ -76,6 +98,7 @@ const CORE: Destination[] = [
     highlights: ["Shiwa Ng'andu Manor House", "Kapishya Hot Springs", "Lake Ishiba Ng'andu", "Horse riding and walks"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "limited",
     nodeId: "shiwa", coordinates: { lat: -11.19, lng: 31.73 }, gradient: ["#7a3b1f", "#c06a40"], icon: "🏰",
+    nearby: ["mpika", "north-luangwa", "chipoma-falls"],
   },
   {
     id: "liuwa", slug: "liuwa-plain", name: "Liuwa Plain National Park", province: "Western",
@@ -85,25 +108,33 @@ const CORE: Destination[] = [
     highlights: ["Wildebeest migration (Nov)", "Hyena clans", "Wattled cranes", "Big-sky camping"],
     bestMonths: [5, 6, 7, 8, 9, 10, 11], rainySeason: "closed", rainyNote: "Floodplain largely inaccessible Jan–Apr.",
     nodeId: "liuwa", coordinates: { lat: -14.4, lng: 22.6 }, gradient: ["#a8862a", "#e2c25e"], icon: "🦓",
+    facts: [{ label: "Area", value: "3,660 km²" }, { label: "Founded", value: "1972" }, { label: "Wildebeest", value: "Calving and migration, Oct–Nov" }, { label: "From Mongu", value: "About an hour to Kalabo, then 4x4" }],
+    nearby: ["mongu", "zambezi-river"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/national-parks/liuwa-plains-national-park/",
   },
   {
     id: "mongu", slug: "mongu-barotse", name: "Mongu & the Barotse Floodplain", province: "Western",
     tagline: "Kuomboka country",
     summary: "Capital of Western Province on the edge of the Zambezi floodplain. Home of the Kuomboka ceremony, when the Litunga moves to higher ground by royal barge.",
     categories: ["ceremonies-culture", "lakes-rivers"],
-    highlights: ["Kuomboka ceremony (Mar/Apr, water-dependent)", "Lealui royal village", "Floodplain views", "Lozi culture"],
+    highlights: ["Kuomboka ceremony (Mar/Apr, water-dependent)", "Lealui royal village", "Floodplain views", "Lozi culture", "Tigerfish and bream fishing (May–Aug)", "African openbill stork colony"],
     bestMonths: [3, 4, 5, 6, 7, 8], rainySeason: "open",
     nodeId: "mongu", coordinates: { lat: -15.25, lng: 23.13 }, gradient: ["#2f6f4f", "#66a383"], icon: "👑",
+    facts: [{ label: "Floodplain", value: "About 5,500 km² (Ramsar wetland)" }, { label: "Fishing", value: "Tigerfish and bream, best May–Aug" }, { label: "Also called", value: "Bulozi, Lyondo, Zambezi Floodplain" }],
+    nearby: ["liuwa", "zambezi-river", "ngonye-falls"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/barotse-floodplain/",
   },
   {
     id: "lake-tanganyika", slug: "lake-tanganyika", name: "Lake Tanganyika — Mpulungu", province: "Northern",
     tagline: "Beaches and crystal water in the far north",
     summary: "Zambia's port on the world's longest freshwater lake. Snorkel with colourful cichlid fish, relax on sandy coves, and visit nearby Kalambo Falls.",
-    categories: ["lakes-rivers", "national-parks"],
+    categories: ["lakes-rivers"],
     highlights: ["Snorkelling with cichlids", "Kalambo Falls", "Sandy coves", "Fishing", "Nsumbu National Park"],
     bestMonths: [5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "mpulungu", coordinates: { lat: -8.76, lng: 31.11 }, gradient: ["#0b6e8a", "#41b3c9"], icon: "🏝️",
-    nearby: ["kalambo-falls"],
+    facts: [{ label: "Record", value: "World's longest freshwater lake" }, { label: "Max depth", value: "1,433 m" }, { label: "Fish", value: "350+ species" }],
+    nearby: ["kalambo-falls", "nsumbu"],
+    sourceUrl: "https://www.zambiatourism.com/destinations/lakes/lake-tanganyika/",
   },
   {
     id: "kasama", slug: "kasama", name: "Kasama", province: "Northern",
@@ -123,6 +154,8 @@ const CORE: Destination[] = [
     highlights: ["Chimfunshi Wildlife Orphanage", "Copperbelt Museum (Ndola)", "Dag Hammarskjöld memorial", "Lake Kashiba"],
     bestMonths: [4, 5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "kitwe", coordinates: { lat: -12.8, lng: 28.21 }, gradient: ["#b85c1f", "#e08e4f"], icon: "⛏️",
+    nearby: ["kitwe", "ndola", "chingola"],
+    sourceUrl: "https://www.zambiatourism.com/towns/copperbelt/",
   },
   {
     id: "chipata", slug: "chipata", name: "Chipata", province: "Eastern",
@@ -132,7 +165,8 @@ const CORE: Destination[] = [
     highlights: ["Ncwala ceremony (Feb)", "Restock before Luangwa", "Local markets"],
     bestMonths: [2, 5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "chipata", coordinates: { lat: -13.64, lng: 32.64 }, gradient: ["#6e8a1f", "#a6c04f"], icon: "🥁",
+    nearby: ["south-luangwa", "lukusuzi", "luambe", "nyika"],
   },
 ];
 
-export const DESTINATIONS: Destination[] = [...CORE, ...WATERFALLS];
+export const DESTINATIONS: Destination[] = [...CORE, ...TOWNS, ...PARKS, ...WATERS, ...WATERFALLS];

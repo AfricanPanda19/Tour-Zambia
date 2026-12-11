@@ -1,4 +1,5 @@
 // Seed logistics providers — real company names, placeholder service details and prices.
+import { DESTINATIONS } from "./destinations";
 import type { LogisticsKind, LogisticsProvider, Price } from "@/lib/types";
 import { ENQUIRY, price, slugify } from "./helpers";
 
@@ -7,7 +8,8 @@ function provider(name: string, destinationId: string, services: LogisticsKind[]
   return { kind: "logistics", id: `log-${slug}`, slug, name, destinationId, services, serviceAreas, summary, priceFrom, contact: {}, booking: ENQUIRY, source: "public-info", verified: false };
 }
 
-const ALL = ["livingstone", "lusaka", "south-luangwa", "lower-zambezi", "kafue", "siavonga", "kasanka", "shiwa", "liuwa", "mongu", "lake-tanganyika", "kasama", "copperbelt", "chipata"];
+// The concierge covers every destination.
+const ALL = DESTINATIONS.map((d) => d.id);
 
 export const LOGISTICS: LogisticsProvider[] = [
   provider("Proflight Zambia", "lusaka", ["airline"], ["lusaka", "livingstone", "south-luangwa", "lower-zambezi", "copperbelt", "kasama", "lake-tanganyika"], "Zambia's main domestic airline, flying from Lusaka to safari and provincial airports.", price(2800, "ZMW", "per seat", "One-way, indicative")),
