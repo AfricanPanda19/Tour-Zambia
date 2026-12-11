@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDestination, getDestinations, getLogistics, getOperators, getStays, getTours } from "@/lib/repo";
+import { getCeremoniesFor, getDestination, getDestinations, getLogistics, getOperators, getStays, getTours } from "@/lib/repo";
+import { CeremonyRow } from "@/components/CeremonyRow";
 import { DestinationCard, LogisticsCard, OperatorCard, StayCard, TourCard, Visual } from "@/components/Cards";
 import { EnquiryButton } from "@/components/EnquiryButton";
 import { findRoute, formatHours } from "@/lib/routing";
@@ -24,6 +25,8 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const d = await getDestination((await params).slug);
   if (!d) notFound();
   const nearby = (await Promise.all((d.nearby ?? []).map((id) => getDestination(id)))).filter((x): x is NonNullable<typeof x> => !!x);
+  const ceremonies = (await getCeremoniesFor(d.id)).filter((c) => c.destinationId !== d.id);
+  const ceremonyPages = await getDestinations("ceremonies-culture");
   const [ownStays, ownTours, operators] = await Promise.all([getStays({ destination: d.id }), getTours({ destination: d.id }), getOperators()]);
   // Remote sites (e.g. waterfalls) often have no listings of their own: show what's nearby instead.
   const useNearbyStays = ownStays.length === 0 && nearby.length > 0;
@@ -112,6 +115,15 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             stops={d.nodeId !== "lusaka" ? [{ lat: nodeById("lusaka")!.lat, lng: nodeById("lusaka")!.lng, label: "★", title: "Lusaka", start: true }] : []} />
         </div>
       </section>
+
+      {ceremonies.length > 0 && (
+        <Block title={`Traditional ceremonies in the area (${ceremonies.length})`}>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ceremonies.map((c) => <CeremonyRow key={c.id} c={c} page={ceremonyPages.find((p) => p.id === c.destinationId)} />)}
+          </ul>
+          <Link href="/ceremonies" className="mt-3 inline-block text-sm font-semibold text-brand-green hover:underline">Full ceremonies calendar →</Link>
+        </Block>
+      )}
 
       {nearby.length > 0 && (
         <Block title="Nearby">

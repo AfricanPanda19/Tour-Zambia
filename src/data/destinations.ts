@@ -3,6 +3,7 @@ import { WATERFALLS } from "./waterfalls";
 import { PARKS } from "./parks";
 import { WATERS } from "./waters";
 import { TOWNS } from "./towns";
+import { CEREMONY_DESTINATIONS } from "./ceremony-destinations";
 
 // Seed content written for the demo. Descriptions are general and should be
 // replaced with editorial content from zambiatourism.com before launch.
@@ -121,7 +122,7 @@ const CORE: Destination[] = [
     bestMonths: [3, 4, 5, 6, 7, 8], rainySeason: "open",
     nodeId: "mongu", coordinates: { lat: -15.25, lng: 23.13 }, gradient: ["#2f6f4f", "#66a383"], icon: "👑",
     facts: [{ label: "Floodplain", value: "About 5,500 km² (Ramsar wetland)" }, { label: "Fishing", value: "Tigerfish and bream, best May–Aug" }, { label: "Also called", value: "Bulozi, Lyondo, Zambezi Floodplain" }],
-    nearby: ["liuwa", "zambezi-river", "ngonye-falls"],
+    nearby: ["kuomboka", "liuwa", "zambezi-river", "ngonye-falls"],
     sourceUrl: "https://www.zambiatourism.com/destinations/barotse-floodplain/",
   },
   {
@@ -162,11 +163,11 @@ const CORE: Destination[] = [
     tagline: "Gateway to Luangwa and the Ncwala ceremony",
     summary: "The last big town before South Luangwa: stock up, rest, and in February see the Ngoni Ncwala ceremony.",
     categories: ["ceremonies-culture"],
-    highlights: ["Ncwala ceremony (Feb)", "Restock before Luangwa", "Local markets"],
+    highlights: ["Ncwala ceremony (Feb)", "Kulamba ceremony at Katete (Aug)", "Restock before Luangwa", "Local markets"],
     bestMonths: [2, 5, 6, 7, 8, 9, 10], rainySeason: "open",
     nodeId: "chipata", coordinates: { lat: -13.64, lng: 32.64 }, gradient: ["#6e8a1f", "#a6c04f"], icon: "🥁",
-    nearby: ["south-luangwa", "lukusuzi", "luambe", "nyika"],
+    nearby: ["ncwala", "kulamba", "south-luangwa", "lukusuzi", "luambe", "nyika"],
   },
 ];
 
-export const DESTINATIONS: Destination[] = [...CORE, ...TOWNS, ...PARKS, ...WATERS, ...WATERFALLS];
+export const DESTINATIONS: Destination[] = [...CORE, ...TOWNS, ...PARKS, ...WATERS, ...WATERFALLS, ...CEREMONY_DESTINATIONS];

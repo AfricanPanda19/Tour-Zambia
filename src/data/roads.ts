@@ -92,6 +92,8 @@ export const NODES: RoadNode[] = [
   { id: "nsumbu", name: "Nsumbu National Park", province: "Northern", fuel: false, lat: -8.75, lng: 30.4167 },
   { id: "kabompo", name: "Kabompo", province: "North-Western", fuel: true, lat: -13.59, lng: 24.2 },
   { id: "west-lunga", name: "West Lunga National Park", province: "North-Western", fuel: false, lat: -12.9, lng: 24.6 },
+  { id: "katete", name: "Katete", province: "Eastern", fuel: true, lat: -14.06, lng: 32.04 },
+  { id: "zambezi-town", name: "Zambezi (town)", province: "North-Western", fuel: true, lat: -13.54, lng: 23.1 },
   { id: "chipata", name: "Chipata", province: "Eastern", fuel: true, lat: -13.6333, lng: 32.65 },
   { id: "mfuwe", name: "Mfuwe (South Luangwa)", province: "Eastern", fuel: true, lat: -13.08, lng: 31.8 },
 ];
@@ -132,7 +134,8 @@ export const EDGES: RoadEdge[] = [
   { a: "mbala", b: "mpulungu", km: 40, surface: "tar" },
   { a: "lusaka", b: "nyimba", km: 310, surface: "tar", note: "Great East Road via Luangwa Bridge" },
   { a: "nyimba", b: "petauke", km: 90, surface: "tar" },
-  { a: "petauke", b: "chipata", km: 170, surface: "tar" },
+  { a: "petauke", b: "katete", km: 85, surface: "tar" },
+  { a: "katete", b: "chipata", km: 90, surface: "tar" },
   { a: "chipata", b: "mfuwe", km: 130, surface: "tar" },
   // Waterfall access
   { a: "kanona", b: "kundalila", km: 14, surface: "gravel", note: "East of the Great North Road near Kanona" },
@@ -169,6 +172,7 @@ export const EDGES: RoadEdge[] = [
   { a: "mporokoso", b: "mweru-wantipa", km: 130, surface: "4x4", seasonal: true, note: "Via Mukunsa" },
   { a: "mporokoso", b: "nsumbu", km: 190, surface: "gravel", seasonal: true, note: "Usually reliable from about June" },
   { a: "solwezi", b: "kabompo", km: 300, surface: "tar" },
+  { a: "kabompo", b: "zambezi-town", km: 150, surface: "tar", note: "Check road condition locally" },
   { a: "kabompo", b: "west-lunga", km: 80, surface: "4x4", seasonal: true },
   { a: "mpika", b: "mfuwe", km: 250, surface: "4x4", seasonal: true, note: "Muchinga escarpment — dry season, 4x4 only" },
 ];

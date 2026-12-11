@@ -4,10 +4,12 @@
 import { ACCOMMODATION } from "@/data/accommodation";
 import { DESTINATIONS } from "@/data/destinations";
 import { LOGISTICS } from "@/data/logistics";
+import { CEREMONIES } from "@/data/ceremonies";
 import { OPERATORS, TOURS } from "@/data/tours";
 import scraped from "@/data/scraped.json";
 import { slugify } from "@/data/helpers";
 import { categoryById } from "@/data/categories";
+import type { Ceremony, Province } from "./types";
 import type { Accommodation, AccommodationType, LogisticsKind, Tier, TourCategory } from "./types";
 
 /** Shape written by scripts/scrape.ts. */
@@ -95,10 +97,11 @@ export async function getLogistics(f: { area?: string; service?: string } = {}) 
 
 export async function search(q: string) {
   const needle = q.trim().toLowerCase();
-  if (!needle) return { destinations: [], stays: [], tours: [], operators: [], logistics: [] };
+  if (!needle) return { destinations: [], ceremonies: [], stays: [], tours: [], operators: [], logistics: [] };
   const hit = (...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(needle));
   return {
     destinations: DESTINATIONS.filter((d) => hit(d.name, d.tagline, d.province, ...d.highlights, ...d.categories.map((c) => categoryById(c)?.label))),
+    ceremonies: CEREMONIES.filter((c) => hit(c.name, c.people, c.chief, c.district, c.province)),
     stays: STAYS.filter((s) => hit(s.name, s.summary, s.type, destName(s.destinationId))),
     tours: TOURS.filter((t) => hit(t.name, t.summary, t.category, destName(t.destinationId))),
     operators: OPERATORS.filter((o) => hit(o.name, o.summary, destName(o.destinationId))),
@@ -107,3 +110,15 @@ export async function search(q: string) {
 }
 
 export const destName = (id: string) => DESTINATIONS.find((d) => d.id === id)?.name ?? id;
+
+// ---------- Traditional ceremonies ----------
+
+export async function getCeremonies(f: { month?: number; province?: Province } = {}): Promise<Ceremony[]> {
+  return CEREMONIES.filter((c) => (f.month == null || c.month === f.month) && (!f.province || c.province === f.province))
+    .sort((a, b) => (a.month ?? 13) - (b.month ?? 13) || a.province.localeCompare(b.province) || a.name.localeCompare(b.name));
+}
+
+/** Ceremonies featured at, or held near, a destination. */
+export async function getCeremoniesFor(destinationId: string): Promise<Ceremony[]> {
+  return (await getCeremonies()).filter((c) => c.destinationId === destinationId || c.near === destinationId);
+}

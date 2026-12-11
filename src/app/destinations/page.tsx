@@ -30,6 +30,13 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         </nav>
       </PageHeader>
       <div className="container-app mt-6">
+        {active === "ceremonies-culture" && (
+          <Link href="/ceremonies" className="card mb-5 flex items-center gap-3 border-brand-orange/30 bg-brand-orange-light p-4">
+            <span aria-hidden className="text-2xl">📅</span>
+            <span className="flex-1 text-sm"><strong className="block text-ink">Traditional ceremonies calendar</strong><span className="text-gray-600">All of Zambia's annual ceremonies by month and province, from the Ministry of Tourism.</span></span>
+            <span className="font-semibold text-brand-green">→</span>
+          </Link>
+        )}
         <p className="mb-4 text-sm text-gray-500">
           {shown.length} {shown.length === 1 ? "destination" : "destinations"}{active && <> in <strong className="text-ink">{categoryById(active)!.label}</strong></>}
         </p>

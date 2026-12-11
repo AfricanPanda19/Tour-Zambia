@@ -12,7 +12,7 @@ export function Footer() {
           <a href={BRAND.parentSite} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-brand-green hover:underline">zambiatourism.com ↗</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
-          {[["/destinations", "Destinations"], ["/map", "Map"], ["/stay", "Accommodation"], ["/tours", "Tours & operators"], ["/logistics", "Transport"], ["/plan", "Trip planner"], ["/fuel", "Fuel calculator"], ["/about", "About this demo"]].map(([href, label]) => (
+          {[["/destinations", "Destinations"], ["/map", "Map"], ["/ceremonies", "Ceremonies calendar"], ["/stay", "Accommodation"], ["/tours", "Tours & operators"], ["/logistics", "Transport"], ["/plan", "Trip planner"], ["/fuel", "Fuel calculator"], ["/about", "About this demo"]].map(([href, label]) => (
             <Link key={href} href={href} className="text-gray-600 hover:text-brand-green">{label}</Link>
           ))}
         </div>

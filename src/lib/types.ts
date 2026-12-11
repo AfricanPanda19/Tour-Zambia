@@ -179,3 +179,20 @@ export type Province =
   | "Luapula"
   | "North-Western"
   | "Western";
+
+/** An annual traditional ceremony from the Ministry of Tourism calendar. */
+export interface Ceremony {
+  id: string;
+  name: string;
+  province: Province;
+  district: string;
+  chief: string;
+  /** The people (tribe) who hold the ceremony. */
+  people: string;
+  /** Usual month, 1–12; null where the Ministry gives none. */
+  month: number | null;
+  /** A destination page dedicated to this ceremony. */
+  destinationId?: string;
+  /** The nearest destination in the app, for directions and stays. */
+  near?: string;
+}
