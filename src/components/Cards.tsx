@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Accommodation, Destination, LogisticsProvider, Operator, Tour } from "@/lib/types";
 import { PriceTag } from "./PriceTag";
@@ -6,11 +7,20 @@ import { DESTINATIONS } from "@/data/destinations";
 
 const dest = (id: string) => DESTINATIONS.find((d) => d.id === id);
 
-export function Visual({ gradient, icon, className = "h-36" }: { gradient: [string, string]; icon: string; className?: string }) {
+/** Card/hero artwork: the destination's photo when it has one, else a gradient with an emoji. */
+export function Visual({ gradient, icon, className = "h-36", image, alt = "", sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw", priority = false }: {
+  gradient: [string, string]; icon: string; className?: string; image?: string; alt?: string; sizes?: string; priority?: boolean;
+}) {
   return (
     <div className={`relative flex items-center justify-center overflow-hidden ${className}`} style={{ background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})` }}>
-      <svg className="absolute inset-x-0 bottom-0 w-full text-white/20" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40c60-25 110-25 170 0s120 25 230-10v30H0z" fill="currentColor" /></svg>
-      <span className="text-5xl drop-shadow-sm">{icon}</span>
+      {image ? (
+        <Image src={image} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      ) : (
+        <>
+          <svg className="absolute inset-x-0 bottom-0 w-full text-white/20" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40c60-25 110-25 170 0s120 25 230-10v30H0z" fill="currentColor" /></svg>
+          <span className="text-5xl drop-shadow-sm">{icon}</span>
+        </>
+      )}
     </div>
   );
 }
@@ -19,7 +29,7 @@ export function DestinationCard({ d }: { d: Destination }) {
   return (
     <Link href={`/destinations/${d.slug}`} className="card group block overflow-hidden">
       <div className="relative">
-        <Visual gradient={d.gradient} icon={d.icon} />
+        <Visual gradient={d.gradient} icon={d.icon} image={d.image} alt={d.name} />
         {d.significance === "major" && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-orange-dark">★ Major</span>}
       </div>
       <div className="p-4">

@@ -53,7 +53,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   return (
     <>
       <div className="relative">
-        <Visual gradient={d.gradient} icon={d.icon} className="h-48 sm:h-64" />
+        <Visual gradient={d.gradient} icon={d.icon} image={d.image} alt={d.name} className="h-48 sm:h-64" sizes="(min-width: 1152px) 1152px, 100vw" priority />
         <div className="container-app relative -mt-12">
           <div className="card p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">

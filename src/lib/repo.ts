@@ -9,7 +9,8 @@ import { OPERATORS, TOURS } from "@/data/tours";
 import scraped from "@/data/scraped.json";
 import { slugify } from "@/data/helpers";
 import { categoryById } from "@/data/categories";
-import type { Ceremony, Province } from "./types";
+import { destinationImage } from "./images";
+import type { Ceremony, Destination, Province } from "./types";
 import type { Accommodation, AccommodationType, LogisticsKind, Tier, TourCategory } from "./types";
 
 /** Shape written by scripts/scrape.ts. */
@@ -55,11 +56,18 @@ const strip = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).f
 
 const STAYS = mergeScraped(ACCOMMODATION);
 
+/** Adds the photo, if one exists, so pages only deal with `d.image`. */
+const withImage = (d: Destination): Destination => {
+  const image = destinationImage(d);
+  return image ? { ...d, image } : d;
+};
+
 export async function getDestinations(category?: string) {
-  return category ? DESTINATIONS.filter((d) => d.categories.some((c) => c === category)) : DESTINATIONS;
+  return (category ? DESTINATIONS.filter((d) => d.categories.some((c) => c === category)) : DESTINATIONS).map(withImage);
 }
 export async function getDestination(slugOrId: string) {
-  return DESTINATIONS.find((d) => d.slug === slugOrId || d.id === slugOrId) ?? null;
+  const d = DESTINATIONS.find((d) => d.slug === slugOrId || d.id === slugOrId);
+  return d ? withImage(d) : null;
 }
 
 export interface StayFilters { destination?: string; type?: string; tier?: string; maxZmw?: number }
@@ -100,7 +108,7 @@ export async function search(q: string) {
   if (!needle) return { destinations: [], ceremonies: [], stays: [], tours: [], operators: [], logistics: [] };
   const hit = (...fields: (string | undefined)[]) => fields.some((f) => f?.toLowerCase().includes(needle));
   return {
-    destinations: DESTINATIONS.filter((d) => hit(d.name, d.tagline, d.province, ...d.highlights, ...d.categories.map((c) => categoryById(c)?.label))),
+    destinations: DESTINATIONS.filter((d) => hit(d.name, d.tagline, d.province, ...d.highlights, ...d.categories.map((c) => categoryById(c)?.label))).map(withImage),
     ceremonies: CEREMONIES.filter((c) => hit(c.name, c.people, c.chief, c.district, c.province)),
     stays: STAYS.filter((s) => hit(s.name, s.summary, s.type, destName(s.destinationId))),
     tours: TOURS.filter((t) => hit(t.name, t.summary, t.category, destName(t.destinationId))),

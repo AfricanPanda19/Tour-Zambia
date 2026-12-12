@@ -157,6 +157,8 @@ export interface Destination {
   nearby?: string[];
   /** The zambiatourism.com page this entry is based on. */
   sourceUrl?: string;
+  /** Photo shown instead of the emoji icon, when one has been added to public/images/. */
+  image?: string;
   /** True when the map position is approximate and needs checking. */
   locationApprox?: boolean;
   bestMonths: number[];
