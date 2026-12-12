@@ -8,21 +8,33 @@ import { findRoute, formatHours } from "@/lib/routing";
 import ZambiaMap from "@/components/map/ZambiaMap";
 import { NavigateButton } from "@/components/NavigateButton";
 import { nodeById } from "@/data/roads";
-import { categoryById } from "@/data/categories";
+import { DESTINATION_CATEGORIES, categoryById, categoryBySlug } from "@/data/categories";
+import CategoryView from "../CategoryView";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export async function generateStaticParams() {
-  return (await getDestinations()).map((d) => ({ slug: d.slug }));
+  const destinations = await getDestinations();
+  // Category and destination pages share this route, so their slugs must not clash.
+  const clash = destinations.find((d) => categoryBySlug(d.slug));
+  if (clash) throw new Error(`Destination slug "${clash.slug}" clashes with a category page`);
+  return [...DESTINATION_CATEGORIES.map((c) => ({ slug: c.slug })), ...destinations.map((d) => ({ slug: d.slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const d = await getDestination((await params).slug);
+  const slug = (await params).slug;
+  const c = categoryBySlug(slug);
+  if (c) return { title: `${c.label} — Destinations`, description: c.description };
+  const d = await getDestination(slug);
   return { title: d?.name ?? "Destination" };
 }
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
-  const d = await getDestination((await params).slug);
+  const slug = (await params).slug;
+  // Category pages (/destinations/waterfalls) share this route with destination pages.
+  const category = categoryBySlug(slug);
+  if (category) return <CategoryView category={category} />;
+  const d = await getDestination(slug);
   if (!d) notFound();
   const nearby = (await Promise.all((d.nearby ?? []).map((id) => getDestination(id)))).filter((x): x is NonNullable<typeof x> => !!x);
   const ceremonies = (await getCeremoniesFor(d.id)).filter((c) => c.destinationId !== d.id);
@@ -52,7 +64,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <p className="mt-1 font-medium text-brand-green">{d.tagline}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {d.categories.map((c) => { const cat = categoryById(c)!; return (
-                <Link key={c} href={`/destinations?category=${c}`} className="chip hover:bg-brand-green hover:text-white">{cat.icon} {cat.label}</Link>
+                <Link key={c} href={`/destinations/${cat.slug}`} className="chip hover:bg-brand-green hover:text-white">{cat.icon} {cat.label}</Link>
               ); })}
             </div>
             <p className="mt-3 text-gray-700">{d.summary}</p>

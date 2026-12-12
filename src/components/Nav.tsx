@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { DESTINATION_CATEGORIES } from "@/data/categories";
 import { Logo } from "./Logo";
 
 const TOP = [
@@ -32,7 +34,7 @@ export function Header() {
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex">
-          {TOP.map((l) => (
+          {TOP.map((l) => l.href === "/destinations" ? <DestinationsMenu key={l.href} active={active(path, l.href)} /> : (
             <Link key={l.href} href={l.href}
               className={`rounded-full px-3 py-2 text-sm font-medium transition ${active(path, l.href) ? "bg-brand-green-light text-brand-green-dark" : "text-gray-600 hover:text-brand-green"}`}>
               {l.label}
@@ -44,6 +46,45 @@ export function Header() {
         </Link>
       </div>
     </header>
+  );
+}
+
+/** "Destinations" with a dropdown of categories. Opens on hover or keyboard focus;
+ *  clicking "Destinations" itself still goes to the overview page. */
+function DestinationsMenu({ active }: { active: boolean }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => setOpen(false), [path]); // close after navigating
+  const show = () => { clearTimeout(closeTimer.current); setOpen(true); };
+  const hide = () => { closeTimer.current = setTimeout(() => setOpen(false), 120); }; // small grace period crossing the gap
+
+  return (
+    <div className="relative" onMouseEnter={show} onMouseLeave={hide}
+      onFocus={show} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hide(); }}
+      onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
+      <Link href="/destinations" aria-haspopup="true" aria-expanded={open}
+        className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${active ? "bg-brand-green-light text-brand-green-dark" : "text-gray-600 hover:text-brand-green"}`}>
+        Destinations
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className={`transition ${open ? "rotate-180" : ""}`} aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+      </Link>
+      <div className={`absolute left-0 top-full z-50 pt-2 transition ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
+        <ul className="w-80 rounded-2xl border border-gray-100 bg-white p-2 shadow-xl">
+          {DESTINATION_CATEGORIES.map((c) => (
+            <li key={c.id}>
+              <Link href={`/destinations/${c.slug}`} onClick={() => setOpen(false)}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-brand-green-light ${path === `/destinations/${c.slug}` ? "bg-brand-green-light font-semibold text-brand-green-dark" : "text-ink"}`}>
+                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-base" style={{ background: `linear-gradient(135deg, ${c.gradient[0]}, ${c.gradient[1]})` }}>{c.icon}</span>
+                <span className="font-medium leading-snug">{c.label}</span>
+              </Link>
+            </li>
+          ))}
+          <li className="mt-1 border-t border-gray-100 pt-1">
+            <Link href="/destinations" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-semibold text-brand-green hover:bg-brand-green-light">All destination types →</Link>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 }
 
