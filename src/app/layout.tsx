@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import "./globals.css";
 import { BottomNav, Header } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -23,7 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-ZM">
       <body className="min-h-screen">
-        <Suspense fallback={null}><PageLoader /></Suspense>
+        <noscript><style>{".tz-initial{display:none!important}"}</style></noscript>
+        <PageLoader />
         <Header />
         <main>{children}</main>
         <Footer />

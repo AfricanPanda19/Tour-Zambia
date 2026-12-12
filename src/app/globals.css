@@ -29,6 +29,9 @@ body { @apply bg-white text-ink antialiased; }
 .tz-bar { animation: tz-bar 1.1s ease-in-out infinite; }
 @keyframes tz-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.04); opacity: .85; } }
 .tz-pulse { animation: tz-pulse 1.6s ease-in-out infinite; }
+/* Fail-safe: if the app's JavaScript never starts, the first-load screen fades away on its own. */
+@keyframes tz-initial-out { to { opacity: 0; visibility: hidden; } }
+.tz-initial { animation: tz-initial-out .3s 8s forwards; }
 
 @media print {
   header, nav, footer, .no-print { display: none !important; }
