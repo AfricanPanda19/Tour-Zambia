@@ -18,6 +18,7 @@ const TOP = [
 
 const BOTTOM = [
   { href: "/", label: "Home", icon: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" },
+  { href: "/destinations", label: "Destinations", icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm4.2-14.2-2.1 6.3-6.3 2.1 2.1-6.3z" },
   { href: "/stay", label: "Stay", icon: "M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 18v2m18-2v2M7 9V6h4v3" },
   { href: "/tours", label: "Tours", icon: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" },
   { href: "/plan", label: "Plan", icon: "M8 2v4m8-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" },
@@ -92,12 +93,12 @@ export function BottomNav() {
   const path = usePathname();
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-100 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-6">
         {BOTTOM.map((l) => {
           const on = active(path, l.href);
           return (
             <li key={l.href}>
-              <Link href={l.href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${on ? "text-brand-green" : "text-gray-500"}`}>
+              <Link href={l.href} className={`flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-medium tracking-tight max-[359px]:text-[9.5px] ${on ? "text-brand-green" : "text-gray-500"}`}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={on ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round"><path d={l.icon} /></svg>
                 {l.label}
                 <span className={`h-0.5 w-5 rounded-full ${on ? "bg-brand-orange" : "bg-transparent"}`} />
