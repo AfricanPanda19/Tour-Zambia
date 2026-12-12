@@ -1,7 +1,8 @@
 "use client";
 // Google Maps version of the map. Same props as LeafletMap.
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { MarkerClusterer, type Renderer } from "@googlemaps/markerclusterer";
 import {
   AdvancedMarker, APILoadingStatus, APIProvider, InfoWindow, Map, Polyline,
   useAdvancedMarkerRef, useApiLoadingStatus, useMap,
@@ -54,8 +55,14 @@ function Line({ path, color, weight, opacity, dashed, onClick }: {
   );
 }
 
-function DestinationMarker({ d, open, onOpen, onClose }: { d: Dest; open: boolean; onOpen: () => void; onClose: () => void }) {
+function DestinationMarker({ d, open, onOpen, onClose, onMarker }: {
+  d: Dest; open: boolean; onOpen: () => void; onClose: () => void; onMarker?: (m: google.maps.marker.AdvancedMarkerElement | null, id: string) => void;
+}) {
   const [ref, marker] = useAdvancedMarkerRef();
+  useEffect(() => {
+    onMarker?.(marker, d.id);
+    return () => onMarker?.(null, d.id);
+  }, [marker, d.id, onMarker]);
   return (
     <>
       <AdvancedMarker ref={ref} position={d.coordinates} title={d.name} onClick={onOpen}>
@@ -80,13 +87,54 @@ function DestinationMarker({ d, open, onOpen, onClose }: { d: Dest; open: boolea
   );
 }
 
+const clusterRenderer: Renderer = {
+  render: ({ count, position }) => {
+    const el = document.createElement("div");
+    el.className = "tz-cluster";
+    el.textContent = String(count);
+    return new google.maps.marker.AdvancedMarkerElement({ position, content: el, zIndex: 500 + count, title: `${count} destinations: zoom in` });
+  },
+};
+
+/** Destination markers, optionally grouped into clusters that split apart on zoom. */
+function DestinationMarkers({ destinations, cluster, openId, setOpenId }: {
+  destinations: Dest[]; cluster: boolean; openId: string | null; setOpenId: (id: string | null) => void;
+}) {
+  const map = useMap();
+  const [markers, setMarkers] = useState<Record<string, google.maps.marker.AdvancedMarkerElement>>({});
+  const clusterer = useMemo(() => (map && cluster ? new MarkerClusterer({ map, renderer: clusterRenderer }) : null), [map, cluster]);
+  useEffect(() => () => clusterer?.setMap(null), [clusterer]);
+  useEffect(() => {
+    if (!clusterer) return;
+    clusterer.clearMarkers();
+    clusterer.addMarkers(Object.values(markers));
+  }, [clusterer, markers]);
+  const onMarker = useCallback((m: google.maps.marker.AdvancedMarkerElement | null, id: string) => {
+    setMarkers((prev) => {
+      if (m ? prev[id] === m : !(id in prev)) return prev;
+      const next = { ...prev };
+      if (m) next[id] = m; else delete next[id];
+      return next;
+    });
+  }, []);
+  return (
+    <>
+      {destinations.map((d) => (
+        <DestinationMarker key={d.id} d={d} open={openId === d.id} onOpen={() => setOpenId(d.id)} onClose={() => setOpenId(null)} onMarker={cluster ? onMarker : undefined} />
+      ))}
+    </>
+  );
+}
+
 const legPath = (l: RouteLeg): LatLng[] => [{ lat: l.from.lat, lng: l.from.lng }, { lat: l.to.lat, lng: l.to.lng }];
 
-export default function GoogleMapView({ destinations = [], showRoads = false, showFuel = false, routes = [], stops = [], className = "h-80", onFail }: MapProps & { onFail: () => void }) {
+export default function GoogleMapView({ destinations = [], showRoads = false, showFuel = false, routes = [], stops = [], className = "h-80", cluster = false, onFail }: MapProps & { onFail: () => void }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [hint, setHint] = useState<{ pos: LatLng; text: string } | null>(null);
   const routePoints = routes.flat().flatMap(legPath);
-  const fitPoints = routePoints.length ? routePoints : stops.map((s) => ({ lat: s.lat, lng: s.lng }));
+  // Fit to the route, else the stops, else every destination shown, so no marker sits off the edge.
+  const fitPoints = routePoints.length ? routePoints : stops.length ? stops.map((s) => ({ lat: s.lat, lng: s.lng }))
+    : destinations.length > 1 ? destinations.map((d) => d.coordinates) : [];
   const showHint = (text: string) => (e: google.maps.MapMouseEvent) => e.latLng && setHint({ pos: e.latLng.toJSON(), text });
 
   return (
@@ -124,9 +172,7 @@ export default function GoogleMapView({ destinations = [], showRoads = false, sh
             </AdvancedMarker>
           ))}
 
-          {destinations.map((d) => (
-            <DestinationMarker key={d.id} d={d} open={openId === d.id} onOpen={() => setOpenId(d.id)} onClose={() => setOpenId(null)} />
-          ))}
+          <DestinationMarkers destinations={destinations} cluster={cluster} openId={openId} setOpenId={setOpenId} />
 
           {stops.map((s, i) => (
             <AdvancedMarker key={`s${i}`} position={{ lat: s.lat, lng: s.lng }} title={s.title} anchorPoint={["50%", "50%"]} zIndex={1000}>

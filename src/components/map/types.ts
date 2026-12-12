@@ -9,4 +9,6 @@ export interface MapProps {
   routes?: RouteLeg[][];
   stops?: MapStop[];
   className?: string;
+  /** Merge nearby destination markers into numbered clusters that split apart on zoom. */
+  cluster?: boolean;
 }

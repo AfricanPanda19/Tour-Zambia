@@ -1,5 +1,7 @@
 "use client";
 import "leaflet/dist/leaflet.css";
+import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
+import MarkerClusterGroup from "react-leaflet-cluster";
 import L from "leaflet";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -11,6 +13,7 @@ import { SURFACE_STYLE } from "@/components/RouteBits";
 import type { MapProps } from "./types";
 
 const pin = (icon: string) => L.divIcon({ html: `<div class="tz-pin">${icon}</div>`, className: "", iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -16] });
+const clusterIcon = (c: L.MarkerCluster) => L.divIcon({ html: `<div class="tz-cluster">${c.getChildCount()}</div>`, className: "", iconSize: [40, 40], iconAnchor: [20, 20] });
 const stopIcon = (label: string, start: boolean) => L.divIcon({ html: `<div class="tz-stop${start ? " start" : ""}">${label}</div>`, className: "", iconSize: [28, 28], iconAnchor: [14, 14] });
 
 function Fit({ points }: { points: [number, number][] }) {
@@ -35,9 +38,28 @@ function Fit({ points }: { points: [number, number][] }) {
 
 const legPath = (l: RouteLeg): [number, number][] => [[l.from.lat, l.from.lng], [l.to.lat, l.to.lng]];
 
-export default function MapInner({ destinations = [], showRoads = false, showFuel = false, routes = [], stops = [], className = "h-80" }: MapProps) {
+export default function MapInner({ destinations = [], showRoads = false, showFuel = false, routes = [], stops = [], className = "h-80", cluster = false }: MapProps) {
   const routePoints = routes.flat().flatMap(legPath);
-  const fitPoints: [number, number][] = routePoints.length ? routePoints : stops.length ? stops.map((s) => [s.lat, s.lng]) : [];
+  // Fit to the route, else the stops, else every destination shown, so no marker sits off the edge.
+  const fitPoints: [number, number][] = routePoints.length ? routePoints : stops.length ? stops.map((s) => [s.lat, s.lng])
+    : destinations.length > 1 ? destinations.map((d) => [d.coordinates.lat, d.coordinates.lng]) : [];
+
+  const destinationMarkers = destinations.map((d) => (
+    <Marker key={d.id} position={[d.coordinates.lat, d.coordinates.lng]} icon={pin(d.icon)}>
+      <Popup>
+        <div className="min-w-[180px]">
+          <div className="text-[10px] font-bold uppercase tracking-wide text-brand-orange">{d.province} Province</div>
+          <div className="text-sm font-bold">{d.name}</div>
+          <div className="mt-0.5 text-xs text-gray-600">{d.tagline}</div>
+          {d.counts && <div className="mt-1 text-xs text-gray-500">{d.counts.stays} stays · {d.counts.tours} tours</div>}
+          <div className="mt-2 flex gap-2 text-xs font-semibold">
+            <Link href={`/destinations/${d.slug}`} className="text-brand-green">Explore →</Link>
+            <Link href={`/plan?stops=${d.id}:2`} className="text-brand-orange">Plan trip</Link>
+          </div>
+        </div>
+      </Popup>
+    </Marker>
+  ));
 
   return (
     <MapContainer bounds={MAP.zambiaBounds} scrollWheelZoom={false} zoomControl={false} zoomSnap={0.25} className={`z-0 w-full ${className}`}>
@@ -68,22 +90,11 @@ export default function MapInner({ destinations = [], showRoads = false, showFue
         </CircleMarker>
       ))}
 
-      {destinations.map((d) => (
-        <Marker key={d.id} position={[d.coordinates.lat, d.coordinates.lng]} icon={pin(d.icon)}>
-          <Popup>
-            <div className="min-w-[180px]">
-              <div className="text-[10px] font-bold uppercase tracking-wide text-brand-orange">{d.province} Province</div>
-              <div className="text-sm font-bold">{d.name}</div>
-              <div className="mt-0.5 text-xs text-gray-600">{d.tagline}</div>
-              {d.counts && <div className="mt-1 text-xs text-gray-500">{d.counts.stays} stays · {d.counts.tours} tours</div>}
-              <div className="mt-2 flex gap-2 text-xs font-semibold">
-                <Link href={`/destinations/${d.slug}`} className="text-brand-green">Explore →</Link>
-                <Link href={`/plan?stops=${d.id}:2`} className="text-brand-orange">Plan trip</Link>
-              </div>
-            </div>
-          </Popup>
-        </Marker>
-      ))}
+      {cluster ? (
+        <MarkerClusterGroup chunkedLoading maxClusterRadius={36} showCoverageOnHover={false} spiderfyOnMaxZoom iconCreateFunction={clusterIcon}>
+          {destinationMarkers}
+        </MarkerClusterGroup>
+      ) : destinationMarkers}
 
       {stops.map((s, i) => (
         <Marker key={`s${i}`} position={[s.lat, s.lng]} icon={stopIcon(s.label, !!s.start)}>

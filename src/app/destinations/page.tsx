@@ -39,6 +39,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         )}
         <p className="mb-4 text-sm text-gray-500">
           {shown.length} {shown.length === 1 ? "destination" : "destinations"}{active && <> in <strong className="text-ink">{categoryById(active)!.label}</strong></>}
+          {shown.length > 0 && <> · <Link href={active ? `/map?category=${active}` : "/map"} className="font-semibold text-brand-green hover:underline">View on map</Link></>}
         </p>
         {shown.length && active && shown.every((d) => d.significance) ? (
           <div className="space-y-8">
