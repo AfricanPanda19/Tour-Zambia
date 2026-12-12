@@ -1,7 +1,7 @@
 "use client";
 // "Zambia Moves You" brand loader. Shown only:
 //  1. while the site first loads (it is part of the server HTML, so it appears instantly),
-//  2. when a page change is slow (likely a poor connection), and
+//  2. when a page change takes over 2.5 s (likely a poor connection), with no message, and
 //  3. while the device is offline.
 // Normal page changes are seamless: the current page stays until the next one is ready.
 import { usePathname, useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { BRAND } from "@/lib/config";
 
 const INITIAL_MIN_MS = 450; // let the brand register on first load
-const SLOW_AFTER_MS = 1500; // a page change slower than this shows the loader
+const SLOW_AFTER_MS = 2500; // a page change slower than this shows the loader (no message)
 const SLOW_MAX_MS = 15000;  // never trap the user behind the overlay
 
 type Mode = "initial" | "slow" | "offline" | null;
@@ -115,7 +115,7 @@ export default function PageLoader() {
       <BrandLoader
         visible={visible}
         initial={mode === "initial"}
-        message={mode === "slow" ? "Slow connection. Still loading…" : mode === "offline" ? "You're offline. We'll carry on as soon as you're back online." : undefined}
+        message={mode === "offline" ? "You're offline. We'll carry on as soon as you're back online." : undefined}
         action={mode === "offline" ? { label: "Browse saved pages", onClick: () => setOfflineDismissed(true) } : undefined}
       />
     </>
