@@ -43,8 +43,8 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/90 backdrop-blur">
       <div className="h-1 bg-gradient-to-r from-brand-green via-brand-green to-brand-orange" />
       <div className="container-app flex h-16 items-center justify-between gap-4">
-        {/* Menus on the left; search, logo and name on the right. On phones the menus
-            live in the bottom bar, so search takes the left slot. */}
+        {/* Menus on the left; logo and name on the right. On phones the menus live
+            in the bottom bar, so a search icon takes the left slot. */}
         <SearchLink className="lg:hidden" />
         <nav className="-ml-3 hidden items-center gap-1 lg:flex">
           {TOP.map((l) => l.href === "/destinations" ? (
@@ -59,10 +59,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <SearchLink className="hidden lg:block" />
-          <Logo />
-        </div>
+        <Logo />
       </div>
     </header>
   );
