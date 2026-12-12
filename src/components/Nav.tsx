@@ -29,14 +29,24 @@ const SECTIONS: Record<string, string[]> = { "/activities": ["/activities", "/to
 const active = (path: string, href: string) =>
   href === "/" ? path === "/" : (SECTIONS[href] ?? [href]).some((h) => path.startsWith(h));
 
+function SearchLink({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/search" className={`rounded-full p-2 text-gray-600 hover:bg-gray-50 hover:text-brand-green ${className}`} aria-label="Search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    </Link>
+  );
+}
+
 export function Header() {
   const path = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/90 backdrop-blur">
       <div className="h-1 bg-gradient-to-r from-brand-green via-brand-green to-brand-orange" />
       <div className="container-app flex h-16 items-center justify-between gap-4">
-        <Logo />
-        <nav className="hidden items-center gap-1 lg:flex">
+        {/* Menus on the left; search, logo and name on the right. On phones the menus
+            live in the bottom bar, so search takes the left slot. */}
+        <SearchLink className="lg:hidden" />
+        <nav className="-ml-3 hidden items-center gap-1 lg:flex">
           {TOP.map((l) => l.href === "/destinations" ? (
             <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="All destination types"
               items={DESTINATION_CATEGORIES.map((c) => ({ href: `/destinations/${c.slug}`, label: c.label, icon: c.icon, gradient: c.gradient }))} />
@@ -49,9 +59,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/search" className="rounded-full p-2 text-gray-600 hover:bg-gray-50 hover:text-brand-green" aria-label="Search">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        </Link>
+        <div className="flex items-center gap-2">
+          <SearchLink className="hidden lg:block" />
+          <Logo />
+        </div>
       </div>
     </header>
   );
