@@ -3,14 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DESTINATION_CATEGORIES } from "@/data/categories";
+import { ACTIVITY_ITEMS } from "@/data/activities";
 import { Logo } from "./Logo";
 
 const TOP = [
   { href: "/destinations", label: "Destinations" },
   { href: "/map", label: "Map" },
-  { href: "/ceremonies", label: "Ceremonies" },
+  { href: "/activities", label: "Activities" },
   { href: "/stay", label: "Stay" },
-  { href: "/tours", label: "Tours" },
   { href: "/logistics", label: "Transport" },
   { href: "/plan", label: "Plan a trip" },
   { href: "/fuel", label: "Fuel calculator" },
@@ -20,12 +20,14 @@ const BOTTOM = [
   { href: "/", label: "Home", icon: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" },
   { href: "/destinations", label: "Destinations", icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm4.2-14.2-2.1 6.3-6.3 2.1 2.1-6.3z" },
   { href: "/stay", label: "Stay", icon: "M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 18v2m18-2v2M7 9V6h4v3" },
-  { href: "/tours", label: "Tours", icon: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" },
+  { href: "/activities", label: "Activities", icon: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" },
   { href: "/plan", label: "Plan", icon: "M8 2v4m8-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" },
   { href: "/fuel", label: "Fuel", icon: "M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h4" },
 ];
 
-const active = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const SECTIONS: Record<string, string[]> = { "/activities": ["/activities", "/tours", "/ceremonies", "/operators"] };
+const active = (path: string, href: string) =>
+  href === "/" ? path === "/" : (SECTIONS[href] ?? [href]).some((h) => path.startsWith(h));
 
 export function Header() {
   const path = usePathname();
@@ -35,7 +37,12 @@ export function Header() {
       <div className="container-app flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex">
-          {TOP.map((l) => l.href === "/destinations" ? <DestinationsMenu key={l.href} active={active(path, l.href)} /> : (
+          {TOP.map((l) => l.href === "/destinations" ? (
+            <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="All destination types"
+              items={DESTINATION_CATEGORIES.map((c) => ({ href: `/destinations/${c.slug}`, label: c.label, icon: c.icon, gradient: c.gradient }))} />
+          ) : l.href === "/activities" ? (
+            <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="All activities" items={ACTIVITY_ITEMS} />
+          ) : (
             <Link key={l.href} href={l.href}
               className={`rounded-full px-3 py-2 text-sm font-medium transition ${active(path, l.href) ? "bg-brand-green-light text-brand-green-dark" : "text-gray-600 hover:text-brand-green"}`}>
               {l.label}
@@ -50,9 +57,11 @@ export function Header() {
   );
 }
 
-/** "Destinations" with a dropdown of categories. Opens on hover or keyboard focus;
- *  clicking "Destinations" itself still goes to the overview page. */
-function DestinationsMenu({ active }: { active: boolean }) {
+type MenuItem = { href: string; label: string; icon: string; gradient: readonly [string, string] | readonly string[] };
+
+/** A header item with a dropdown. Opens on hover or keyboard focus; clicking the
+ *  item itself still goes to its overview page. */
+function DropdownMenu({ href, label, active, items, allLabel }: { href: string; label: string; active: boolean; items: readonly MenuItem[]; allLabel: string }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -64,24 +73,24 @@ function DestinationsMenu({ active }: { active: boolean }) {
     <div className="relative" onMouseEnter={show} onMouseLeave={hide}
       onFocus={show} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) hide(); }}
       onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
-      <Link href="/destinations" aria-haspopup="true" aria-expanded={open}
+      <Link href={href} aria-haspopup="true" aria-expanded={open}
         className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${active ? "bg-brand-green-light text-brand-green-dark" : "text-gray-600 hover:text-brand-green"}`}>
-        Destinations
+        {label}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className={`transition ${open ? "rotate-180" : ""}`} aria-hidden><path d="m6 9 6 6 6-6" /></svg>
       </Link>
       <div className={`absolute left-0 top-full z-50 pt-2 transition ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}>
         <ul className="w-80 rounded-2xl border border-gray-100 bg-white p-2 shadow-xl">
-          {DESTINATION_CATEGORIES.map((c) => (
-            <li key={c.id}>
-              <Link href={`/destinations/${c.slug}`} onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-brand-green-light ${path === `/destinations/${c.slug}` ? "bg-brand-green-light font-semibold text-brand-green-dark" : "text-ink"}`}>
-                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-base" style={{ background: `linear-gradient(135deg, ${c.gradient[0]}, ${c.gradient[1]})` }}>{c.icon}</span>
-                <span className="font-medium leading-snug">{c.label}</span>
+          {items.map((it) => (
+            <li key={it.href}>
+              <Link href={it.href} onClick={() => setOpen(false)}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition hover:bg-brand-green-light ${path === it.href ? "bg-brand-green-light font-semibold text-brand-green-dark" : "text-ink"}`}>
+                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-base" style={{ background: `linear-gradient(135deg, ${it.gradient[0]}, ${it.gradient[1]})` }}>{it.icon}</span>
+                <span className="font-medium leading-snug">{it.label}</span>
               </Link>
             </li>
           ))}
           <li className="mt-1 border-t border-gray-100 pt-1">
-            <Link href="/destinations" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-semibold text-brand-green hover:bg-brand-green-light">All destination types →</Link>
+            <Link href={href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-semibold text-brand-green hover:bg-brand-green-light">{allLabel} →</Link>
           </li>
         </ul>
       </div>
