@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "scrape": "tsx scripts/scrape.ts"
+    "scrape": "tsx scripts/scrape.ts",
+    "images": "tsx scripts/image-folders.ts"
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",

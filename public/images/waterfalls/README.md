@@ -1,37 +1,28 @@
-# Waterfall images
+# Waterfalls: images
 
-Put one image per waterfall in this folder. The waterfalls page, the waterfall
-pages and any place a waterfall card appears will use it automatically in
-place of the emoji icon. Waterfalls without an image keep their emoji icon.
+Put one photo per place in this folder. It replaces the emoji icon on the
+place's card and at the top of its page. Places without a photo keep their icon.
 
-## File names
+Name each file after the place's page address, with a `.jpg`, `.jpeg`, `.png`,
+`.webp` or `.avif` extension.
 
-Name each file after the waterfall's page address, plus its extension
-(`.jpg`, `.jpeg`, `.png`, `.webp` or `.avif`):
-
-| Waterfall | File name |
+| Place | File name |
 |---|---|
-| Victoria Falls | `victoria-falls.jpg` |
-| Kalambo Falls | `kalambo-falls.jpg` |
-| Kundalila Falls | `kundalila-falls.jpg` |
-| Lumangwe Falls | `lumangwe-falls.jpg` |
-| Ngonye Falls | `ngonye-falls.jpg` |
 | Chipembe Falls | `chipembe-falls.jpg` |
 | Chipoma Falls | `chipoma-falls.jpg` |
 | Chishimba Falls | `chishimba-falls.jpg` |
 | Kabweluma Falls | `kabweluma-falls.jpg` |
+| Kalambo Falls | `kalambo-falls.jpg` |
 | Kundabwika Falls | `kundabwika-falls.jpg` |
+| Kundalila Falls | `kundalila-falls.jpg` |
+| Lumangwe Falls | `lumangwe-falls.jpg` |
 | Mumbuluma Falls | `mumbuluma-falls.jpg` |
 | Mutumuna Falls | `mutumuna-falls.jpg` |
+| Ngonye Falls (Sioma Falls) | `ngonye-falls.jpg` |
 | Ntumbachushi Falls | `ntumbachushi-falls.jpg` |
 | Nyambwezi Falls | `nyambwezi-falls.jpg` |
+| Victoria Falls (Mosi-oa-Tunya) | `victoria-falls.jpg` |
 
-## Tips
-
-- Landscape photos work best (about 3:2 or 16:9). Cards crop to fit, so keep
-  the waterfall near the middle of the picture.
-- Any size is fine. The site resizes images for each screen. Under about 3 MB is
-  sensible, and 1600 px wide is plenty.
-- Only use photos you own or have permission to use.
-- After adding or changing images, redeploy (or restart `npm run dev`) so the
-  site picks them up.
+A place that belongs to several types (for example Victoria Falls is also a
+heritage site and a river sight) only needs its photo in one of those folders.
+See `../README.md` for tips on photos.

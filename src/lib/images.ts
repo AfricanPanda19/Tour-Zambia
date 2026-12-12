@@ -1,12 +1,14 @@
 // Finds optional photos for destinations. Server-only: reads the public/ folder.
-// Drop a file named after the destination's slug into public/images/<folder>/
-// and it is used instead of the emoji icon. Missing files fall back to the icon.
+// Drop a file named after the destination's slug into the folder for its type,
+// public/images/<type>/ (the folder names are the destination type page addresses,
+// e.g. waterfalls, national-parks), and it is used instead of the emoji icon.
+// A place in several types can use the folder of any of them. Missing files fall
+// back to the icon. Run `npm run images` to create the folders and file-name guides.
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { categoryById } from "@/data/categories";
 
 const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
-const FOLDER_BY_CATEGORY: Record<string, string> = { waterfalls: "waterfalls" };
-
 const cache = new Map<string, { at: number; files: Map<string, string> }>();
 
 function filesIn(folder: string) {
@@ -27,9 +29,12 @@ function filesIn(folder: string) {
 
 /** Public URL of the photo for a destination, if one has been added. */
 export function destinationImage(d: { slug: string; id: string; categories: readonly string[] }): string | undefined {
-  const folder = d.categories.map((c) => FOLDER_BY_CATEGORY[c]).find(Boolean);
-  if (!folder) return undefined;
-  const files = filesIn(folder);
-  const file = files.get(d.slug.toLowerCase()) ?? files.get(d.id.toLowerCase());
-  return file ? `/images/${folder}/${encodeURIComponent(file)}` : undefined;
+  for (const c of d.categories) {
+    const folder = categoryById(c)?.slug;
+    if (!folder) continue;
+    const files = filesIn(folder);
+    const file = files.get(d.slug.toLowerCase()) ?? files.get(d.id.toLowerCase());
+    if (file) return `/images/${folder}/${encodeURIComponent(file)}`;
+  }
+  return undefined;
 }
