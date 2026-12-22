@@ -49,7 +49,7 @@ npm run build:apk                  # an APK you can install on a phone for testi
 npm run build:aab                  # an .aab bundle for the Google Play Store
 ```
 
-Or build locally with Android Studio / the Android SDK: `npx expo prebuild
+Or build locally (needs JDK 17 and the Android SDK): `npx expo prebuild
 --platform android` then `cd android && ./gradlew assembleRelease`.
 
 ## Before publishing to Google Play
