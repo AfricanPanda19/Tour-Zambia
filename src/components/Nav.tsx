@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DESTINATION_CATEGORIES } from "@/data/categories";
 import { ACTIVITY_ITEMS } from "@/data/activities";
+import { PLANNER_ITEMS } from "@/data/planner";
 import { Logo } from "./Logo";
 
 const TOP = [
@@ -11,9 +12,7 @@ const TOP = [
   { href: "/map", label: "Map" },
   { href: "/activities", label: "Activities" },
   { href: "/stay", label: "Stay" },
-  { href: "/logistics", label: "Transport" },
-  { href: "/plan", label: "Plan a trip" },
-  { href: "/fuel", label: "Fuel calculator" },
+  { href: "/planner", label: "Planner" },
 ];
 
 const BOTTOM = [
@@ -21,11 +20,13 @@ const BOTTOM = [
   { href: "/destinations", label: "Destinations", icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm4.2-14.2-2.1 6.3-6.3 2.1 2.1-6.3z" },
   { href: "/stay", label: "Stay", icon: "M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 18v2m18-2v2M7 9V6h4v3" },
   { href: "/activities", label: "Activities", icon: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" },
-  { href: "/plan", label: "Plan", icon: "M8 2v4m8-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" },
-  { href: "/fuel", label: "Fuel", icon: "M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h4" },
+  { href: "/planner", label: "Planner", icon: "M8 2v4m8-4v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" },
 ];
 
-const SECTIONS: Record<string, string[]> = { "/activities": ["/activities", "/tours", "/ceremonies", "/operators"] };
+const SECTIONS: Record<string, string[]> = {
+  "/activities": ["/activities", "/tours", "/ceremonies"],
+  "/planner": ["/planner", ...PLANNER_ITEMS.map((p) => p.href)],
+};
 const active = (path: string, href: string) =>
   href === "/" ? path === "/" : (SECTIONS[href] ?? [href]).some((h) => path.startsWith(h));
 
@@ -50,6 +51,8 @@ export function Header() {
           {TOP.map((l) => l.href === "/destinations" ? (
             <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="All destination types"
               items={DESTINATION_CATEGORIES.map((c) => ({ href: `/destinations/${c.slug}`, label: c.label, icon: c.icon, gradient: c.gradient }))} />
+          ) : l.href === "/planner" ? (
+            <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="Planner overview" items={PLANNER_ITEMS} />
           ) : l.href === "/activities" ? (
             <DropdownMenu key={l.href} href={l.href} label={l.label} active={active(path, l.href)} allLabel="All activities" items={ACTIVITY_ITEMS} />
           ) : (
@@ -110,7 +113,7 @@ export function BottomNav() {
   const path = usePathname();
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-100 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <ul className="grid grid-cols-6">
+      <ul className="grid grid-cols-5">
         {BOTTOM.map((l) => {
           const on = active(path, l.href);
           return (

@@ -1,15 +1,16 @@
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
-import { FlatList, Modal, Pressable, SafeAreaView, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
 import { NODES } from "@/data/roads";
 import { fuelPrice, VEHICLES } from "@/lib/config";
 import { formatZMW } from "@/lib/currency";
 import { estimateFuel, findRoute, formatHours, isRainyMonth } from "@/lib/routing";
 import { Button, Chip, Page, Title, s } from "~/components/ui";
 import { navigateTo } from "~/lib/maps";
+import { PlacePicker } from "~/components/PlacePicker";
+import { NODE_ITEMS } from "~/lib/places";
 import { colors, radius } from "~/theme";
 
-const SORTED = [...NODES].sort((a, b) => a.name.localeCompare(b.name));
 const nodeName = (id: string) => NODES.find((n) => n.id === id)?.name ?? id;
 const SURFACE = { tar: "Tar", gravel: "Gravel", "4x4": "4×4 track" } as const;
 
@@ -40,8 +41,9 @@ export default function Fuel() {
   const toNode = NODES.find((n) => n.id === to)!;
 
   return (
-    <Page top>
-      <Title eyebrow="Plan" title="Fuel calculator" intro="Work out distance, drive time and fuel cost between towns and destinations, in Kwacha." />
+    <Page>
+      <Stack.Screen options={{ title: "Fuel calculator" }} />
+      <Title eyebrow="Planner" title="Fuel calculator" intro="Work out distance, drive time and fuel cost between towns and destinations, in Kwacha." />
       <View style={{ padding: 16, gap: 12 }}>
         <Field label="From" value={nodeName(from)} onPress={() => setPicking("from")} />
         <Field label="To" value={nodeName(to)} onPress={() => setPicking("to")} />
@@ -94,7 +96,7 @@ export default function Fuel() {
         </View>
       )}
 
-      <PlacePicker visible={picking !== null} title={picking === "from" ? "Start from" : "Going to"} onClose={() => setPicking(null)}
+      <PlacePicker items={NODE_ITEMS} visible={picking !== null} title={picking === "from" ? "Start from" : "Going to"} onClose={() => setPicking(null)}
         onPick={(id) => { (picking === "from" ? setFrom : setTo)(id); setPicking(null); }} />
     </Page>
   );
@@ -128,28 +130,3 @@ const Warn = ({ text, margin }: { text: string; margin?: boolean }) => (
     <Text style={{ fontSize: 13, lineHeight: 19, color: colors.orangeDark }}>⚠️ {text}</Text>
   </View>
 );
-
-function PlacePicker({ visible, title, onClose, onPick }: { visible: boolean; title: string; onClose: () => void; onPick: (id: string) => void }) {
-  const [q, setQ] = useState("");
-  const list = SORTED.filter((n) => n.name.toLowerCase().includes(q.trim().toLowerCase()));
-  return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView style={{ flex: 1, backgroundColor: colors.white }}>
-        <View style={{ padding: 16, gap: 10 }}>
-          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={s.h2}>{title}</Text>
-            <Pressable onPress={onClose} hitSlop={10}><Text style={s.link}>Close</Text></Pressable>
-          </View>
-          <TextInput value={q} onChangeText={setQ} placeholder="Search towns and places" placeholderTextColor={colors.faint} autoFocus style={input} />
-        </View>
-        <FlatList data={list} keyExtractor={(n) => n.id} keyboardShouldPersistTaps="handled"
-          renderItem={({ item }) => (
-            <Pressable onPress={() => { setQ(""); onPick(item.id); }} style={{ paddingHorizontal: 16, paddingVertical: 13, borderTopWidth: 1, borderTopColor: colors.border }}>
-              <Text style={{ fontSize: 15, color: colors.ink, fontWeight: "600" }}>{item.name}</Text>
-              <Text style={{ fontSize: 12, color: colors.muted }}>{item.province} Province{item.fuel ? " · ⛽ fuel" : ""}</Text>
-            </Pressable>
-          )} />
-      </SafeAreaView>
-    </Modal>
-  );
-}

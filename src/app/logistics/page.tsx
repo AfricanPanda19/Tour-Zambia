@@ -11,7 +11,7 @@ export default async function LogisticsPage({ searchParams }: { searchParams: Pr
   const [providers, destinations] = await Promise.all([getLogistics({ area: sp.area, service: sp.service }), getDestinations()]);
   return (
     <>
-      <PageHeader eyebrow="Getting around" title="Transport & logistics" intro="Car and 4x4 hire, intercity buses, domestic flights, charters and transfers.">
+      <PageHeader eyebrow="Planner" title="Transport providers" intro="Car and 4x4 hire, intercity buses, domestic flights, charters and transfers.">
         <Filters action="/logistics" fields={[
           { name: "service", label: "Service", value: sp.service, options: Object.entries(SERVICE_LABEL).map(([value, label]) => ({ value, label })) },
           { name: "area", label: "Area served", value: sp.area, options: destinations.map((d) => ({ value: d.id, label: d.name })) },

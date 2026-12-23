@@ -4,8 +4,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { NODES } from "@/data/roads";
 import { VEHICLES } from "@/lib/config";
-import { estimateFuel, findRoute, formatHours, isRainyMonth, type Route } from "@/lib/routing";
-import { describePrice, formatZMW, toZmw } from "@/lib/currency";
+import { formatHours } from "@/lib/routing";
+import { addDays, buildPlan, MAX_DRIVE_HOURS, type Stop } from "@/lib/itinerary";
+import { describePrice, formatZMW } from "@/lib/currency";
 import type { Accommodation, Destination, Tier, Tour } from "@/lib/types";
 import { LegList } from "@/components/RouteBits";
 import ZambiaMap from "@/components/map/ZambiaMap";
@@ -13,12 +14,9 @@ import { NavigateButton } from "@/components/NavigateButton";
 import { MAX_WAYPOINTS } from "@/lib/directions";
 import { nodeById } from "@/data/roads";
 
-interface Stop { destId: string; nights: number }
 interface Props { destinations: Destination[]; stays: Accommodation[]; tours: Tour[]; operators: { id: string; name: string }[] }
 
-const MAX_DRIVE_HOURS = 9;
 const fmtDate = (d: Date) => d.toLocaleDateString("en-ZM", { weekday: "short", day: "numeric", month: "short" });
-const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 export default function Planner({ destinations, stays, tours, operators }: Props) {
@@ -44,51 +42,11 @@ export default function Planner({ destinations, stays, tours, operators }: Props
 
   const vehicle = VEHICLES.find((v) => v.id === vehicleId) ?? VEHICLES[0];
   const startDate = new Date(date + "T08:00:00");
-  const tripRainy = isRainyMonth(startDate.getMonth() + 1);
-  const dest = (id: string) => destinations.find((d) => d.id === id)!;
 
-  const plan = useMemo(() => {
-    const points = [start, ...stops.map((s) => dest(s.destId).nodeId)];
-    if (returnHome) points.push(start);
-    const hops: { route: Route | null; from: string; to: string }[] = [];
-    for (let i = 0; i < points.length - 1; i++) {
-      const route = findRoute(points[i], points[i + 1], tripRainy) ?? findRoute(points[i], points[i + 1], false);
-      hops.push({ route, from: points[i], to: points[i + 1] });
-    }
-    let fuelCost = 0, km = 0, hours = 0, longestDay = 0;
-    for (const h of hops) if (h.route) {
-      const est = estimateFuel(h.route, vehicle);
-      fuelCost += est.cost; km += h.route.km; hours += h.route.hours; longestDay = Math.max(longestDay, h.route.hours);
-    }
-
-    // Build the day-by-day schedule.
-    let day = 0;
-    let stayCost = 0;
-    const segments = stops.map((s, i) => {
-      const d = dest(s.destId);
-      const hop = hops[i];
-      const driveDays = hop.route ? Math.max(1, Math.ceil(hop.route.hours / MAX_DRIVE_HOURS)) : 1;
-      const arrive = addDays(startDate, day + driveDays - 1);
-      day += driveDays - 1 + s.nights;
-      const leave = addDays(startDate, day);
-      const months = new Set<number>(); for (let k = 0; k <= s.nights; k++) months.add(addDays(arrive, k).getMonth() + 1);
-      const rainy = [...months].some(isRainyMonth);
-      // Waterfalls and other remote sites may have no listings: fall back to nearby destinations.
-      const own = stays.filter((x) => x.destinationId === d.id && x.priceFrom);
-      const pool = own.length ? own : stays.filter((x) => (d.nearby ?? []).includes(x.destinationId) && x.priceFrom);
-      const options = pool.sort((a, b) => toZmw(a.priceFrom!) - toZmw(b.priceFrom!));
-      const pick = options.find((x) => x.tier === style) ?? (style === "luxury" ? options[options.length - 1] : options[0]);
-      if (pick?.priceFrom) {
-        const perNight = toZmw(pick.priceFrom) * (pick.priceFrom.unit.startsWith("per person") ? people : 1);
-        stayCost += perNight * s.nights;
-      }
-      const things = tours.filter((t) => (t.destinationId === d.id || (d.nearby ?? []).includes(t.destinationId)) && (!t.seasonalMonths || [...months].some((m) => t.seasonalMonths!.includes(m))));
-      return { stop: s, d, hop, driveDays, arrive, leave, rainy, pick, alternatives: options.filter((o) => o.id !== pick?.id).slice(0, 2), things };
-    });
-    const finalHop = returnHome ? hops[hops.length - 1] : null;
-    const totalDays = day + 1 + (finalHop?.route ? Math.ceil(finalHop.route.hours / MAX_DRIVE_HOURS) - 1 : 0);
-    return { hops, segments, finalHop, fuelCost, km, hours, longestDay, stayCost, totalDays };
-  }, [start, stops, returnHome, vehicleId, date, style, people]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plan = useMemo(
+    () => buildPlan({ start, stops, returnHome, vehicle, startDate, people, style, destinations, stays, tours }),
+    [start, stops, returnHome, vehicleId, date, style, people], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   const update = (i: number, patch: Partial<Stop>) => setStops(stops.map((s, j) => (j === i ? { ...s, ...patch } : s)));
   const move = (i: number, dir: -1 | 1) => { const n = [...stops]; [n[i], n[i + dir]] = [n[i + dir], n[i]]; setStops(n); };
@@ -182,7 +140,7 @@ export default function Planner({ destinations, stays, tours, operators }: Props
           </div>
         )}
 
-        {tripRainy && (
+        {plan.tripRainy && (
           <div className="rounded-2xl border border-brand-orange/30 bg-brand-orange-light p-4 text-sm text-brand-orange-dark">🌧️ Your trip starts in the rainy season (Nov–Apr). We've avoided dry-season-only tracks. Some parks and camps may be closed, so check before you travel.</div>
         )}
 

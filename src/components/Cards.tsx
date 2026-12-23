@@ -4,6 +4,7 @@ import type { Accommodation, Destination, LogisticsProvider, Operator, Tour } fr
 import { PriceTag } from "./PriceTag";
 import { DemoBadge } from "./DemoBadge";
 import { DESTINATIONS } from "@/data/destinations";
+import { SERVICE_LABEL } from "@/data/services";
 
 const dest = (id: string) => DESTINATIONS.find((d) => d.id === id);
 
@@ -89,9 +90,7 @@ export function OperatorCard({ o }: { o: Operator }) {
   );
 }
 
-export const SERVICE_LABEL: Record<string, string> = {
-  "car-hire": "Car hire", "4x4-hire": "4x4 hire", transfer: "Transfers", bus: "Intercity bus", airline: "Domestic flights", "charter-flight": "Charter flights", boat: "Boat transfers",
-};
+export { SERVICE_LABEL };
 
 export function stayIcon(type: string) {
   return ({ hotel: "🏨", lodge: "🛖", camp: "⛺", campsite: "🏕️", backpackers: "🎒", guesthouse: "🏡", "self-catering": "🏠" } as Record<string, string>)[type] ?? "🛏️";

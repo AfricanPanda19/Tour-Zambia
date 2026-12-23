@@ -13,9 +13,9 @@ both. The photos come from `../public/images`.
 | Home | Welcome, destination types, major waterfalls, this month's ceremonies |
 | Destinations | The 6 destination types, a list for each, and a full page per place (photo, highlights, best months, getting there, directions, nearby) |
 | Activities | Tours and the traditional ceremonies calendar |
-| Fuel | Distance, drive time and fuel cost between any two places, in Kwacha |
+| Planner | Trip planner (saved on the phone), fuel calculator, transport providers, tour operators and important contacts |
 
-Coming next: Stay, Trip planner, Map, Transport, Search and offline use.
+Coming next: Stay, Map, Search and offline use.
 
 ## Run it
 

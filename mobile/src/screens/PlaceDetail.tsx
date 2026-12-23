@@ -32,8 +32,9 @@ export default function PlaceDetail({ d }: { d: Destination }) {
           {d.categories.map((c) => { const cat = categoryById(c)!; return <Chip key={c} icon={cat.icon} label={cat.label} onPress={() => router.push(categoryHref(c))} />; })}
         </View>
         <Text style={{ fontSize: 15, lineHeight: 23, color: colors.text, marginTop: 14 }}>{d.summary}</Text>
-        <View style={{ marginTop: 16 }}>
+        <View style={{ marginTop: 16, gap: 8 }}>
           <Button label="Navigate with Google Maps" onPress={() => navigateTo(d.coordinates)} />
+          <Button kind="accent" label="Add to a trip" onPress={() => router.push({ pathname: "/planner/trip", params: { add: d.id } }, { withAnchor: true })} />
         </View>
         {d.sourceUrl && <Pressable onPress={() => openUrl(d.sourceUrl!)} style={{ marginTop: 12 }}><Text style={s.link}>Based on {new URL(d.sourceUrl).hostname.replace("www.", "")} ↗</Text></Pressable>}
       </View>
@@ -75,7 +76,7 @@ export default function PlaceDetail({ d }: { d: Destination }) {
           <Button kind="ghost" label={route ? "Directions from Lusaka" : "Directions"} onPress={() => navigateTo(d.coordinates, route ? lusaka : undefined)} />
         </View>
         <View style={{ marginTop: 8 }}>
-          <Button kind="ghost" label="⛽ Fuel cost from Lusaka" onPress={() => router.push({ pathname: "/fuel", params: { to: d.nodeId } })} />
+          <Button kind="ghost" label="⛽ Fuel cost from Lusaka" onPress={() => router.push({ pathname: "/planner/fuel", params: { to: d.nodeId } }, { withAnchor: true })} />
         </View>
       </Card>
 

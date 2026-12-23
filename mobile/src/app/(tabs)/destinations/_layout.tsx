@@ -11,5 +11,9 @@ export const stackOptions = {
 };
 
 export default function DestinationsLayout() {
-  return <Stack screenOptions={stackOptions} />;
+  return (
+    <Stack screenOptions={stackOptions}>
+      <Stack.Screen name="index" options={{ headerShown: false, title: "Back" }} />
+    </Stack>
+  );
 }

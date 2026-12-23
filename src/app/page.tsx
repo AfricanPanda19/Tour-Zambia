@@ -6,8 +6,8 @@ const TOOLS = [
   { href: "/stay", title: "Find a place to stay", text: "Lodges, hotels, camps and campsites, in Kwacha.", icon: "🛏️" },
   { href: "/plan", title: "Plan an itinerary", text: "Day-by-day route, drive times and season tips.", icon: "🗺️" },
   { href: "/fuel", title: "Calculate fuel costs", text: "Litres and Kwacha for any route, by vehicle.", icon: "⛽" },
-  { href: "/tours", title: "Tours & operators", text: "Safaris, rafting, fishing, culture and more.", icon: "🦒" },
-  { href: "/logistics", title: "Transport & logistics", text: "Car and 4x4 hire, buses, flights, transfers.", icon: "🚙" },
+  { href: "/operators", title: "Tour operators", text: "Who runs the safaris, rafting, fishing and more.", icon: "🦒" },
+  { href: "/logistics", title: "Transport providers", text: "Car and 4x4 hire, buses, flights, transfers.", icon: "🚙" },
   { href: "/map", title: "Explore the map", text: "Destinations, roads and fuel stops.", icon: "🧭" },
 ];
 

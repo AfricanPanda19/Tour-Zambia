@@ -30,7 +30,7 @@ export default function Home() {
         <Text style={{ fontSize: 15, color: colors.muted, marginTop: 8, lineHeight: 22 }}>{BRAND.tagline}. Plan the drive and the fuel in Kwacha.</Text>
         <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
           <Button label="Explore" onPress={() => router.push("/destinations")} />
-          <Button label="⛽ Fuel calculator" kind="ghost" onPress={() => router.push("/fuel")} />
+          <Button label="⛽ Fuel calculator" kind="ghost" onPress={() => router.push("/planner/fuel", { withAnchor: true })} />
         </View>
       </LinearGradient>
 

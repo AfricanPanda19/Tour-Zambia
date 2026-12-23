@@ -15,7 +15,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={tab("Home", "home", "home-outline")} />
       <Tabs.Screen name="destinations" options={tab("Destinations", "compass", "compass-outline")} />
       <Tabs.Screen name="activities" options={tab("Activities", "sparkles", "sparkles-outline")} />
-      <Tabs.Screen name="fuel" options={tab("Fuel", "speedometer", "speedometer-outline")} />
+      <Tabs.Screen name="planner" options={tab("Planner", "calendar", "calendar-outline")} />
     </Tabs>
   );
 }
